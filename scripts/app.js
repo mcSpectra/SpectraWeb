@@ -11,7 +11,7 @@
     nav_custom: 'Customization',
     nav_features: 'Features',
     nav_cta: 'Download',
-    hero_kicker: 'C# / .NET 8 · WPF + WebView2 · Spectra 0.30.0',
+    hero_kicker: 'C# / .NET 8 · WPF + WebView2 · Windows x64',
     hero_line1: 'The Minecraft launcher,',
     hero_line2: 'built to adapt to you.',
     hero_lead: 'Run multiple Minecraft clients at once, craft custom themes with your own CSS and fonts, manage Java & Bedrock Edition, browse Modrinth & CurseForge, and play over E2E Party tunnels — in a fast native Windows client.',
@@ -165,10 +165,43 @@
     }
   }
 
+  function setupTilt3D() {
+    const stage = $('#heroTiltStage');
+    const card = $('#heroTiltCard');
+    if (!stage || !card) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const restY = -11;
+    const restX = 6;
+
+    stage.addEventListener('mousemove', e => {
+      const rect = stage.getBoundingClientRect();
+      const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+      const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+      const rotY = nx * 13;
+      const rotX = -ny * 10;
+      const gx = ((e.clientX - rect.left) / rect.width * 100).toFixed(1);
+      const gy = ((e.clientY - rect.top) / rect.height * 100).toFixed(1);
+
+      card.classList.add('is-tilting');
+      card.style.transform = `rotateY(${rotY.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg)`;
+      card.style.setProperty('--gx', `${gx}%`);
+      card.style.setProperty('--gy', `${gy}%`);
+    });
+
+    stage.addEventListener('mouseleave', () => {
+      card.classList.remove('is-tilting');
+      card.style.transform = `rotateY(${restY}deg) rotateX(${restX}deg)`;
+      card.style.setProperty('--gx', '25%');
+      card.style.setProperty('--gy', '20%');
+    });
+  }
+
   function init() {
     applyLanguage(state.lang);
     wireDownloadLinks();
     setupScroll();
+    setupTilt3D();
 
     const mobileBtn = $('#mobileMenuBtn');
     const siteNav = $('#siteNav');
