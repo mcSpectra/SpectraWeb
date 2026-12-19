@@ -1,0 +1,280 @@
+/* SpectraWeb — Live Theme Presets matching Spectra Launcher */
+
+/* 1. Spectra Light (Square crisp light) */
+body[data-theme="light"] {
+  --theme-bg: #edf3fa;
+  --theme-panel: #ffffffea;
+  --theme-text: #15243b;
+  --theme-muted: #536882;
+  --theme-accent: #286ac8;
+  --theme-accent-strong: #1c58ad;
+  --theme-accent-text: #ffffff;
+  --theme-mint: #1d8a5c;
+  --theme-radius: 0px;
+  --surface-edge: #15243b24;
+  --surface-lit: #ffffff;
+  color-scheme: light;
+  background:
+    radial-gradient(ellipse at 18% 0%, #c6ddf780, transparent 55%),
+    var(--theme-bg);
+}
+
+body[data-theme="light"] h1 {
+  text-shadow: none;
+}
+
+body[data-theme="light"] .hero {
+  background:
+    linear-gradient(95deg, #fffffff2 0%, #e7f0fbdf 65%, #dceaf9cc 100%),
+    url('../assets/terrain.svg') center / cover no-repeat;
+}
+
+body[data-theme="light"] .hero-copy p {
+  color: #344a66;
+}
+
+body[data-theme="light"] .pill {
+  color: var(--theme-accent);
+}
+
+/* 2. Liquid Glass (Frosted translucent rounded UI) */
+body[data-theme="liquid"] {
+  --theme-bg: #121923;
+  --theme-panel: #202a38d9;
+  --theme-text: #e8edf6;
+  --theme-muted: #a2b2c7;
+  --theme-accent: #70b3ff;
+  --theme-accent-strong: #9ccaff;
+  --theme-accent-text: #0b1c30;
+  --theme-mint: #6be0b0;
+  --theme-radius: 14px;
+  --surface-edge: #ffffff26;
+  --surface-lit: #ffffff24;
+  --ui-font: 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
+  --heading-font: 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
+  background:
+    radial-gradient(ellipse at 12% 8%, #293e5b99, transparent 55%),
+    radial-gradient(ellipse at 90% 88%, #38334d88, transparent 60%),
+    #121923;
+}
+
+body[data-theme="liquid"]::before {
+  opacity: 0;
+}
+
+body[data-theme="liquid"] :is(.glass, .panel, #titlebar, #navigation, #statusFooter, #quickDock) {
+  backdrop-filter: blur(16px) saturate(135%);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+}
+
+body[data-theme="liquid"] :is(button, .btn) {
+  border-radius: 9px;
+}
+
+body[data-theme="liquid"] .btn-primary,
+body[data-theme="liquid"] .btn-play {
+  background: #1679e8;
+  color: #ffffff;
+  border-color: #ffffff28;
+  box-shadow: inset 0 1px 0 #ffffff38, 0 4px 14px #0a5eb845;
+}
+
+body[data-theme="liquid"] h1,
+body[data-theme="liquid"] h2,
+body[data-theme="liquid"] h3 {
+  font-weight: 600;
+  text-shadow: none;
+}
+
+body[data-theme="liquid"] .pixel-icon {
+  image-rendering: auto;
+}
+
+/* 3. Minecraft Launcher (Classic Mojang Green & Bevel) */
+body[data-theme="minecraft"] {
+  --theme-bg: #171717;
+  --theme-panel: #262626f0;
+  --theme-text: #ffffff;
+  --theme-muted: #b3b3b3;
+  --theme-accent: #52a535;
+  --theme-accent-strong: #6cc349;
+  --theme-accent-text: #ffffff;
+  --theme-mint: #6cc349;
+  --theme-radius: 0px;
+  --surface-edge: #4a4a4a;
+  --surface-lit: #ffffff1f;
+  background: #171717;
+}
+
+body[data-theme="minecraft"] #navigation {
+  background: #222222;
+  border-bottom: 4px solid #52a535;
+}
+
+body[data-theme="minecraft"] .hero {
+  background:
+    linear-gradient(95deg, #161616ee 0%, #1c1c1cd9 62%, #1e2a1acc 100%),
+    url('../assets/minecraft-launcher-cover.png') center / cover no-repeat;
+  border: 2px solid #484848;
+}
+
+body[data-theme="minecraft"] .btn-primary,
+body[data-theme="minecraft"] .btn-play {
+  background: #3c8527;
+  color: #ffffff;
+  border: 2px solid #111111;
+  box-shadow: inset 0 -4px 0 #25551d, inset 0 2px 0 #70c752;
+}
+
+body[data-theme="minecraft"] .btn-primary:hover,
+body[data-theme="minecraft"] .btn-play:hover {
+  background: #479b2f;
+}
+
+/* 4. Steam (Desktop Client Palette) */
+body[data-theme="steam"] {
+  --theme-bg: #1b2028;
+  --theme-panel: #242930;
+  --theme-text: #dcdedf;
+  --theme-muted: #8f98a0;
+  --theme-accent: #1a9fff;
+  --theme-accent-strong: #66c0f4;
+  --theme-accent-text: #ffffff;
+  --theme-mint: #75b21a;
+  --theme-radius: 3px;
+  --surface-edge: #363d48;
+  --surface-lit: #ffffff0e;
+  --ui-font: Arial, 'Segoe UI', sans-serif;
+  --heading-font: Arial, 'Segoe UI', sans-serif;
+  background: linear-gradient(180deg, #2b3039, #1b2028 480px);
+}
+
+body[data-theme="steam"]::before {
+  opacity: 0;
+}
+
+body[data-theme="steam"] :is(#titlebar, #navigation, #statusFooter) {
+  background: #171d25;
+}
+
+body[data-theme="steam"] .hero {
+  background: linear-gradient(115deg, #333e4c, #202833);
+}
+
+body[data-theme="steam"] .hero::before,
+body[data-theme="steam"] .hero::after {
+  display: none;
+}
+
+body[data-theme="steam"] .btn-primary,
+body[data-theme="steam"] .btn-play {
+  background: linear-gradient(100deg, #75b21a, #07a956);
+  color: #ffffff;
+  border: 0;
+  box-shadow: 0 3px 12px #00000033;
+}
+
+body[data-theme="steam"] h1,
+body[data-theme="steam"] h2,
+body[data-theme="steam"] h3 {
+  font-weight: 600;
+  text-shadow: none;
+}
+
+/* 5. Frutiger Aero (Luminous Sky Glass) */
+body[data-theme="aero"] {
+  --theme-bg: #d9eef8;
+  --theme-panel: #f4fcffe6;
+  --theme-text: #103a4f;
+  --theme-muted: #35677d;
+  --theme-accent: #138cb8;
+  --theme-accent-strong: #27a7d4;
+  --theme-accent-text: #ffffff;
+  --theme-mint: #3fa624;
+  --theme-radius: 12px;
+  --surface-edge: #ffffffd6;
+  --surface-lit: #ffffff;
+  --ui-font: 'Segoe UI Variable', 'Segoe UI', sans-serif;
+  --heading-font: 'Segoe UI Variable', 'Segoe UI', sans-serif;
+  color-scheme: light;
+  background: url('../assets/aero-landscape.jpg') center / cover fixed no-repeat;
+}
+
+body[data-theme="aero"]::before,
+body[data-theme="aero"] .ambient {
+  display: none;
+}
+
+body[data-theme="aero"] :is(#titlebar, #navigation, #statusFooter) {
+  background: linear-gradient(#ffffffe4, #ccecf3cc);
+  border-color: #ffffffc8;
+  box-shadow: inset 0 1px #fff, 0 2px 10px #06496126;
+}
+
+body[data-theme="aero"] :is(.glass, .panel, .feature-card, .release-card, .stat-card, .theme-card, .catalog-card, .instance-card) {
+  background: linear-gradient(145deg, #fffffff2, #d9f5f3de);
+  border: 1px solid #ffffffe0;
+  box-shadow: inset 0 1px #fff, 0 6px 20px #07526d24;
+}
+
+body[data-theme="aero"] .hero {
+  background: linear-gradient(125deg, #ecfff6e8, #a9e6eecc);
+  border: 1px solid #ffffff;
+}
+
+body[data-theme="aero"] .hero-copy p {
+  color: #1c4e64;
+}
+
+body[data-theme="aero"] .btn-primary,
+body[data-theme="aero"] .btn-play {
+  background: linear-gradient(#bcf873 0%, #80cf3a 47%, #49a419 50%, #70c835 100%);
+  border-color: #458f25;
+  color: #103507;
+  box-shadow: inset 0 1px #f2ffcd, 0 2px 8px #164d3528;
+}
+
+body[data-theme="aero"] h1,
+body[data-theme="aero"] h2,
+body[data-theme="aero"] h3 {
+  font-weight: 600;
+  text-shadow: none;
+}
+
+/* 6. Modern (Unified Cosmic Gradient) */
+body[data-theme="modern"] {
+  --theme-bg: #101426;
+  --theme-panel: #0b122288;
+  --theme-text: #edf2ff;
+  --theme-muted: #a6b4d4;
+  --theme-accent: #bba9ff;
+  --theme-accent-strong: #d8ceff;
+  --theme-accent-text: #141b33;
+  --theme-mint: #7de6c5;
+  --theme-radius: 14px;
+  --surface-edge: #ffffff24;
+  --surface-lit: #ffffff20;
+  --ui-font: 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
+  --heading-font: 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
+  background: linear-gradient(135deg, #183950, #40316b 52%, #142634) fixed;
+}
+
+body[data-theme="modern"]::before {
+  opacity: 0.35;
+}
+
+body[data-theme="modern"] :is(.glass, .panel, #titlebar, #navigation, #statusFooter) {
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+body[data-theme="modern"] .hero {
+  background: linear-gradient(125deg, #ffffff12, #09111966);
+}
+
+body[data-theme="modern"] h1,
+body[data-theme="modern"] h2,
+body[data-theme="modern"] h3 {
+  font-weight: 600;
+  text-shadow: none;
+}
