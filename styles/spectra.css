@@ -283,11 +283,20 @@ input:focus-visible {
 }
 
 .nav-link {
-  padding: 8px 12px;
+  padding: 8px 11px;
   font-size: 12px;
   letter-spacing: 0.8px;
   color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   transition: color 0.16s ease;
+}
+
+.nav-link .px-icon {
+  width: 14px;
+  height: 14px;
+  opacity: 0.78;
 }
 
 .nav-link:hover,
@@ -329,10 +338,10 @@ input:focus-visible {
    ========================================== */
 .hero {
   position: relative;
-  min-height: calc(100vh - 20px);
+  min-height: 92vh;
   display: flex;
   align-items: center;
-  padding: calc(var(--nav-h) + 34px) 0 48px;
+  padding: calc(var(--nav-h) + 12px) 0 42px;
   overflow: hidden;
   border-bottom: 1px solid var(--border);
 }
@@ -409,7 +418,8 @@ input:focus-visible {
 /* Interactive 3D Tilted Screenshot Stage */
 .hero-stage-3d {
   perspective: 1150px;
-  padding: 12px 0;
+  margin-top: -22px;
+  padding: 0;
 }
 
 .tilt-card {
@@ -513,10 +523,18 @@ input:focus-visible {
 }
 
 .big-stat-val {
-  display: block;
-  font-size: clamp(1.25rem, 2vw, 1.65rem);
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: clamp(1.2rem, 1.9vw, 1.55rem);
   color: #ffffff;
   margin-bottom: 6px;
+}
+
+.big-stat-val .px-icon {
+  color: var(--accent);
+  width: 18px;
+  height: 18px;
 }
 
 .big-stat p {
@@ -662,6 +680,15 @@ input:focus-visible {
   letter-spacing: 1px;
   color: #ffffff;
   margin-bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-col h3 .px-icon {
+  color: var(--accent);
+  width: 15px;
+  height: 15px;
 }
 
 .footer-col p {
