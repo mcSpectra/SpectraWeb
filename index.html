@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Spectra — лаунчер Minecraft Java Edition и Bedrock Edition на C# / .NET 8 для Windows. Изолированные сборки, Modrinth и CurseForge, друзья, Party-туннели и открытый код.">
+  <meta name="description" content="Spectra — лаунчер Minecraft Java и Bedrock Edition для Windows: запуск нескольких клиентов, кастомные темы, глубокая настройка интерфейса, Modrinth, CurseForge и Party-туннели.">
   <meta name="theme-color" content="#070b14">
-  <title>Spectra — Minecraft Launcher на .NET 8 для Windows</title>
+  <title>Spectra — Minecraft Launcher для Windows</title>
   <link rel="icon" href="assets/spectra.ico" sizes="any">
   <link rel="icon" type="image/png" href="assets/spectra-logo.png">
   <link rel="stylesheet" href="styles/spectra.css">
 </head>
 <body>
-  <!-- Fixed Minimal Header (Horizon-style) -->
+  <!-- Fixed Minimal Header -->
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
       <a class="wordmark" href="#top">
@@ -21,9 +21,9 @@
 
       <nav class="site-nav" id="siteNav" aria-label="Навигация">
         <a class="nav-link active" href="#about" data-i18n="nav_about">О проекте</a>
+        <a class="nav-link" href="#unique" data-i18n="nav_unique">Уникальные функции</a>
+        <a class="nav-link" href="#customization" data-i18n="nav_custom">Кастомизация</a>
         <a class="nav-link" href="#features" data-i18n="nav_features">Возможности</a>
-        <a class="nav-link" href="#versions" data-i18n="nav_versions">Список версий</a>
-        <a class="nav-link" href="#download" data-i18n="nav_download">Скачать</a>
       </nav>
 
       <div class="header-right">
@@ -52,17 +52,17 @@
         <div class="hero-inner">
           <p class="hero-kicker rise" style="--delay:0ms">
             <img src="assets/spectra-logo.png" alt="">
-            <span data-i18n="hero_kicker">Написан на C# / .NET 8 · WPF + WebView2 · Spectra 0.30.0</span>
+            <span data-i18n="hero_kicker">C# / .NET 8 · WPF + WebView2 · Spectra 0.30.0</span>
           </p>
 
           <h1 class="hero-title rise" style="--delay:80ms">
             <span data-i18n="hero_line1">Minecraft лаунчер,</span>
-            <span class="text-accent" data-i18n="hero_line2">собранный без лишнего.</span>
+            <span class="text-accent" data-i18n="hero_line2">который подстраивается под тебя.</span>
           </h1>
 
           <p class="hero-lead rise" style="--delay:160ms" data-i18n="hero_lead">
-            Spectra объединяет Java Edition и Bedrock Edition, изолированные сборки, каталоги Modrinth и CurseForge,
-            3D-скины и Party-туннели с друзьями — в быстром нативном клиенте для Windows с открытым исходным кодом.
+            Запуск нескольких клиентов одновременно, кастомные темы с собственным CSS и шрифтами,
+            Java и Bedrock Edition, каталоги Modrinth и CurseForge, друзья и Party-туннели — в быстром нативном клиенте для Windows.
           </p>
 
           <div class="hero-actions rise" style="--delay:240ms">
@@ -84,7 +84,7 @@
             <span>·</span>
             <span>SpectraSetup.exe (226.4 МБ)</span>
             <span>·</span>
-            <a href="#download" data-i18n="hero_all_downloads">Все версии и SHA-256 →</a>
+            <span data-i18n="hero_dotnet">.NET 8 встроен</span>
           </div>
         </div>
       </div>
@@ -95,25 +95,25 @@
       <div class="container">
         <div class="section-header reveal">
           <span class="eyebrow" data-i18n="about_eyebrow">О ПРОЕКТЕ</span>
-          <h2 data-i18n="about_title">Оба издания Minecraft. Одна библиотека.</h2>
+          <h2 data-i18n="about_title">Оба издания Minecraft. Полный контроль.</h2>
           <p data-i18n="about_lead">
-            Spectra разрабатывается на C# / .NET 8 с нативным окном WPF и быстрым интерфейсом на WebView2.
-            Все игровые файлы, кэши библиотек и сборки организованы чисто, прозрачно и без привязки к закрытым сервисам.
+            Spectra написан на C# / .NET 8 с нативным окном WPF и быстрым интерфейсом на WebView2.
+            Никакой лишней рекламы и закрытых облаков — только ваши сборки, общие кэши библиотек и полная свобода настройки.
           </p>
         </div>
 
         <div class="big-stats reveal">
           <div class="big-stat">
+            <span class="big-stat-val">Multi-Launch</span>
+            <p data-i18n="stat_1">Запускай несколько клиентов Minecraft одновременно без конфликтов.</p>
+          </div>
+          <div class="big-stat">
+            <span class="big-stat-val">7+ Тем + CSS</span>
+            <p data-i18n="stat_2">Встроенные темы, Theme Studio, градиенты до 16 точек и свой CSS.</p>
+          </div>
+          <div class="big-stat">
             <span class="big-stat-val">Java + Bedrock</span>
-            <p data-i18n="stat_1">Полный манифест Mojang (от Alpha до 26.x) и каталог Bedrock Edition.</p>
-          </div>
-          <div class="big-stat">
-            <span class="big-stat-val">4 Загрузчика</span>
-            <p data-i18n="stat_2">Автоматическая установка Fabric, Quilt, Forge и NeoForge.</p>
-          </div>
-          <div class="big-stat">
-            <span class="big-stat-val">Modrinth + CF</span>
-            <p data-i18n="stat_3">Модпаки, моды, шейдеры и ресурс-паки из обоих каталогов.</p>
+            <p data-i18n="stat_3">Полный манифест Mojang (от Alpha до 26.x) и каталог Bedrock Edition.</p>
           </div>
           <div class="big-stat">
             <span class="big-stat-val">19 Языков</span>
@@ -125,31 +125,123 @@
           <article class="pillar-card">
             <div class="pillar-icon"><span class="px-icon" style="--icon:url('../assets/pixel-icons/lock.svg')" aria-hidden="true"></span></div>
             <h3 data-i18n="p1_t">Твоя лицензия Microsoft</h3>
-            <p data-i18n="p1_d">Авторизация проходит через системный браузер (MSAL), а локальные сессии защищаются Windows DPAPI. Access-токены никогда не передаются в HTML-слой.</p>
+            <p data-i18n="p1_d">Авторизация проходит через системный браузер (MSAL), а локальные сессии шифруются Windows DPAPI. Access-токены никогда не передаются в HTML-слой.</p>
           </article>
 
           <article class="pillar-card">
             <div class="pillar-icon"><span class="px-icon" style="--icon:url('../assets/pixel-icons/zap.svg')" aria-hidden="true"></span></div>
             <h3 data-i18n="p2_t">Нативный .NET 8 для Windows</h3>
-            <p data-i18n="p2_d">Установщик уже включает собственный .NET 8 Runtime. Общий кэш библиотек и ассетов экономит место на диске, а Java (Adoptium) ставится автоматически.</p>
+            <p data-i18n="p2_d">Установщик уже включает .NET 8 Runtime. Общий кэш библиотек и ассетов экономит место на диске, а нужная версия Java (Adoptium) ставится автоматически.</p>
           </article>
 
           <article class="pillar-card">
             <div class="pillar-icon"><span class="px-icon" style="--icon:url('../assets/pixel-icons/code.svg')" aria-hidden="true"></span></div>
             <h3 data-i18n="p3_t">Открытый исходный код</h3>
-            <p data-i18n="p3_d">Весь код открыт на GitHub. В дистрибутив установщика никогда не попадают личные API-ключи, аккаунты или локальные данные разработчика.</p>
+            <p data-i18n="p3_d">Весь код открыт на GitHub. В дистрибутив установщика никогда не попадают личные API-ключи, аккаунты или локальные данные.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ===================== FEATURES (#features) ===================== -->
+    <!-- ===================== UNIQUE FEATURES (#unique) ===================== -->
+    <section id="unique" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow" data-i18n="uniq_eyebrow">УНИКАЛЬНЫЕ ФУНКЦИИ</span>
+          <h2 data-i18n="uniq_title">То, чего нет в обычных лаунчерах.</h2>
+          <p data-i18n="uniq_lead">
+            Мы создавали Spectra так, чтобы убрать привычные ограничения — от одновременного запуска нескольких клиентов до встроенных P2P Party-туннелей.
+          </p>
+        </div>
+
+        <div class="features-grid reveal">
+          <article class="feature-block highlight">
+            <div class="feature-block-head">
+              <span class="px-icon" style="--icon:url('../assets/pixel-icons/play.svg')" aria-hidden="true"></span>
+              <h3 data-i18n="u1_t">Запуск нескольких клиентов одновременно</h3>
+            </div>
+            <p data-i18n="u1_d">
+              Нужно протестировать сервер, запустить две сборки рядом или зайти со второго окна? В Spectra есть отдельный режим мультизапуска прямо на карточке сборки и в панели «Быстрый запуск» — клиенты работают параллельно с независимыми процессами и живыми логами.
+            </p>
+            <div class="tag-row"><span class="pill accent">Multi-Launch</span><span class="pill">Изоляция процессов</span><span class="pill">Быстрый запуск</span></div>
+          </article>
+
+          <article class="feature-block highlight">
+            <div class="feature-block-head">
+              <span class="px-icon" style="--icon:url('../assets/pixel-icons/sparkles.svg')" aria-hidden="true"></span>
+              <h3 data-i18n="u2_t">Кастомные темы и Theme Studio</h3>
+            </div>
+            <p data-i18n="u2_d">
+              Выбирайте готовые стили — от фирменного Spectra и Liquid Glass до Steam, Minecraft, Windows 11 и Frutiger Aero — или собирайте свои темы в встроенном Live Editor с мгновенным предпросмотром, экспортом и импортом в JSON.
+            </p>
+            <div class="tag-row"><span class="pill accent">Theme Studio</span><span class="pill">Экспорт JSON</span><span class="pill">Live Editor</span></div>
+          </article>
+
+          <article class="feature-block">
+            <div class="feature-block-head">
+              <span class="px-icon" style="--icon:url('../assets/pixel-icons/users.svg')" aria-hidden="true"></span>
+              <h3 data-i18n="u3_t">Party-туннели и обмен сборками</h3>
+            </div>
+            <p data-i18n="u3_d">
+              Играйте с друзьями в локальных мирах без настройки роутера и сторонних VPN: Party-туннели, статусы друзей в реальном времени, E2E-чаты на libsodium и передача готовой сборки другу в один клик.
+            </p>
+            <div class="tag-row"><span class="pill mint">libsodium E2E</span><span class="pill">Party P2P</span><span class="pill">Friend Packs</span></div>
+          </article>
+
+          <article class="feature-block">
+            <div class="feature-block-head">
+              <span class="px-icon" style="--icon:url('../assets/pixel-icons/zap.svg')" aria-hidden="true"></span>
+              <h3 data-i18n="u4_t">Единый центр Java и Bedrock</h3>
+            </div>
+            <p data-i18n="u4_d">
+              Запускайте любые версии Java Edition (включая старые Alpha/Beta и свежие 26.x) и управляйте версиями Minecraft Bedrock Edition в одном окне с безопасной распаковкой пакетов.
+            </p>
+            <div class="tag-row"><span class="pill">Java Edition</span><span class="pill">Bedrock Edition</span><span class="pill">Mojang API</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== DEEP CUSTOMIZATION (#customization) ===================== -->
+    <section id="customization" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow" data-i18n="cust_eyebrow">КАСТОМИЗАЦИЯ ИНТЕРФЕЙСА</span>
+          <h2 data-i18n="cust_title">Перестрой внешний вид до последнего пикселя.</h2>
+          <p data-i18n="cust_lead">
+            Spectra не ограничивается сменой одного цвета акцента — вы управляете геометрией, расположением панелей, градиентами, шрифтами, иконками и CSS.
+          </p>
+        </div>
+
+        <div class="pillars-grid reveal">
+          <article class="pillar-card">
+            <div class="pillar-icon"><span class="px-icon" style="--icon:url('../assets/pixel-icons/sliders.svg')" aria-hidden="true"></span></div>
+            <h3 data-i18n="c1_t">Перемещаемая навигация и виды</h3>
+            <p data-i18n="c1_d">Переносите панель навигации сверху, снизу, слева или справа, переключайте плотность списков (карточки, крупные плитки, компактный список) и масштаб интерфейса.</p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-icon"><span class="px-icon" style="--icon:url('../assets/pixel-icons/sparkles.svg')" aria-hidden="true"></span></div>
+            <h3 data-i18n="c2_t">Градиенты до 16 точек и пресеты</h3>
+            <p data-i18n="c2_d">Создавайте многослойные градиенты с произвольным углом — единым фоном для всего окна или раздельно для верхней панели, нижней строки и HUD, сохраняя до 50 пресетов.</p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-icon"><span class="px-icon" style="--icon:url('../assets/pixel-icons/code.svg')" aria-hidden="true"></span></div>
+            <h3 data-i18n="c3_t">Свои шрифты, иконки и CSS</h3>
+            <p data-i18n="c3_d">Загружайте собственные шрифты (TTF, OTF, WOFF, WOFF2) раздельно для заголовков и текста, меняйте любые иконки на свои PNG и пишите пользовательский CSS поверх любой темы.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CORE FEATURES (#features) ===================== -->
     <section id="features" class="section">
       <div class="container">
         <div class="section-header reveal">
           <span class="eyebrow" data-i18n="feat_eyebrow">ВОЗМОЖНОСТИ</span>
-          <h2 data-i18n="feat_title">Продумано до деталей.</h2>
-          <p data-i18n="feat_lead">От управления модами и NBT-файлами миров до совместной игры с друзьями через зашифрованные туннели.</p>
+          <h2 data-i18n="feat_title">Продумано для ежедневной игры.</h2>
+          <p data-i18n="feat_lead">Всё, что нужно для комфортной работы с модами, мирами, профилем и производительностью.</p>
         </div>
 
         <div class="features-grid reveal">
@@ -158,7 +250,7 @@
               <span class="px-icon" style="--icon:url('../assets/pixel-icons/archive.svg')" aria-hidden="true"></span>
               <h3 data-i18n="f1_t">Изолированные сборки и контент</h3>
             </div>
-            <p data-i18n="f1_d">Каждая сборка получает отдельную папку .minecraft, быстрое включение/отключение модов, чтение миров (level.dat) и серверов (servers.dat), галерею скриншотов и живые логи с поддержкой .gz.</p>
+            <p data-i18n="f1_d">Отдельная папка .minecraft для каждой сборки, автоустановка Fabric, Quilt, Forge и NeoForge, чтение миров (level.dat) и серверов (servers.dat), скриншоты с зумом и живые логи с чтением .gz.</p>
             <div class="tag-row"><span class="pill">Fabric</span><span class="pill">NeoForge</span><span class="pill">Quilt</span><span class="pill">NBT</span></div>
           </article>
 
@@ -173,79 +265,46 @@
 
           <article class="feature-block">
             <div class="feature-block-head">
-              <span class="px-icon" style="--icon:url('../assets/pixel-icons/users.svg')" aria-hidden="true"></span>
-              <h3 data-i18n="f3_t">Друзья, E2E-чаты и Party</h3>
+              <span class="px-icon" style="--icon:url('../assets/pixel-icons/folder.svg')" aria-hidden="true"></span>
+              <h3 data-i18n="f3_t">Умная Java и выбор видеокарты</h3>
             </div>
-            <p data-i18n="f3_d">Статусы друзей в реальном времени, обмен сборками в один клик, зашифрованные чаты на базе libsodium, совместная игра через Party-туннели и стек нативных уведомлений в трее.</p>
-            <div class="tag-row"><span class="pill mint">libsodium E2E</span><span class="pill">Party P2P</span><span class="pill">Tray</span></div>
+            <p data-i18n="f3_d">Автоматическая загрузка нужной версии Eclipse Temurin / Adoptium, гибкие настройки памяти Xms/Xmx и запись предпочтения GPU Windows прямо для Java-процесса.</p>
+            <div class="tag-row"><span class="pill">Adoptium</span><span class="pill">GPU Control</span><span class="pill">Xms / Xmx</span></div>
           </article>
 
           <article class="feature-block">
             <div class="feature-block-head">
-              <span class="px-icon" style="--icon:url('../assets/pixel-icons/sliders.svg')" aria-hidden="true"></span>
-              <h3 data-i18n="f4_t">Профиль, 3D-скины и GPU</h3>
+              <span class="px-icon" style="--icon:url('../assets/pixel-icons/shield.svg')" aria-hidden="true"></span>
+              <h3 data-i18n="f4_t">Профиль, 3D-скины и трей</h3>
             </div>
-            <p data-i18n="f4_d">Вращаемая 3D-модель скина 64×64/64×32, локальная коллекция PNG, управление плащами через Minecraft Services, история Crafty.gg, а также выбор видеокарты Windows и Xms/Xmx.</p>
-            <div class="tag-row"><span class="pill">3D Skins</span><span class="pill">Crafty.gg</span><span class="pill">GPU Control</span></div>
+            <p data-i18n="f4_d">Вращаемая 3D-модель скина 64×64/64×32, локальная коллекция PNG, смена плащей через Minecraft Services, история Crafty.gg, стек уведомлений и тихая работа в трее.</p>
+            <div class="tag-row"><span class="pill">3D Skins</span><span class="pill">Crafty.gg</span><span class="pill">Tray</span></div>
           </article>
         </div>
-      </div>
-    </section>
 
-    <!-- ===================== LIST 1: VERSIONS HISTORY (#versions) ===================== -->
-    <section id="versions" class="section">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="eyebrow" data-i18n="ver_eyebrow">СПИСОК ВЕРСИЙ</span>
-          <h2 data-i18n="ver_title">История развития Spectra</h2>
-          <p data-i18n="ver_lead">Ключевые этапы разработки лаунчера — от поддержки Bedrock и Party-туннелей до текущей версии 0.30.0.</p>
-        </div>
-
-        <div class="version-history reveal" id="versionHistoryList"></div>
-      </div>
-    </section>
-
-    <!-- ===================== LIST 2 (BOTTOM): DOWNLOADABLE VERSIONS (#download) ===================== -->
-    <section id="download" class="section">
-      <div class="container">
-        <div class="dl-list-header reveal">
-          <div class="section-header" style="margin-bottom:0">
-            <span class="eyebrow" data-i18n="dl_eyebrow">ЗАГРУЗКИ</span>
-            <h2 data-i18n="dl_title">Скачать Spectra</h2>
-            <p data-i18n="dl_lead">Выберите нужную версию из списка ниже. Готовый автономный установщик Windows x64 уже содержит .NET 8 Runtime.</p>
+        <!-- Clean Final CTA Strip -->
+        <div class="cta-banner reveal">
+          <div>
+            <span class="eyebrow" data-i18n="cta_eyebrow">ГОТОВ К ЗАПУСКУ</span>
+            <h2 style="margin-top:8px" data-i18n="cta_title">Попробуй Spectra на Windows</h2>
+            <p style="margin-top:8px" data-i18n="cta_desc">Автономный установщик SpectraSetup.exe (226.4 МБ) с встроенным .NET 8 Runtime. Сборки и аккаунты хранятся в %LOCALAPPDATA%\Spectra.</p>
           </div>
-          <input id="dlSearch" class="dl-search" type="search" placeholder="Фильтр версий (0.30.0, 0.28.2, EXE)..." aria-label="Фильтр версий">
-        </div>
-
-        <div class="dl-versions-list reveal" id="downloadVersionsList"></div>
-
-        <div class="dl-meta-bar reveal">
-          <div class="checksum-panel">
-            <span class="eyebrow">SHA-256 · SPECTRASETUP.EXE (v0.28.2)</span>
-            <div class="checksum-line">
-              <code id="sha256Code">CE938021D1B250E32F5F6E0E24B2449567B2D01701429595F77CF076DB50D62C</code>
-              <button id="copyHashBtn" class="btn btn-sm" type="button">
-                <span class="px-icon" style="--icon:url('../assets/pixel-icons/copy.svg')" aria-hidden="true"></span>
-                <span data-i18n="copy_hash">Копировать</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="req-panel">
-            <span class="eyebrow" data-i18n="req_eyebrow">ТРЕБОВАНИЯ</span>
-            <p style="font-size:13px;margin-top:8px" data-i18n="req_text">
-              Windows 10 / 11 (x64) и Microsoft Edge WebView2 Runtime (встроен в Windows 11). Сборки и аккаунты хранятся в <code>%LOCALAPPDATA%\Spectra</code>.
-            </p>
-            <p style="font-size:12.5px;margin-top:8px">
-              <a href="https://developer.microsoft.com/en-us/microsoft-edge/webview2/" target="_blank" rel="noopener noreferrer" data-i18n="req_webview">Скачать WebView2 Runtime →</a>
-            </p>
+          <div class="cta-banner-actions">
+            <a class="btn btn-primary js-download-exe" href="downloads/SpectraSetup.exe" download="SpectraSetup.exe">
+              <span class="px-icon" style="--icon:url('../assets/pixel-icons/download.svg')" aria-hidden="true"></span>
+              <span data-i18n="cta_btn">Скачать SpectraSetup.exe</span>
+            </a>
+            <a class="btn" href="https://github.com/MineShprot1/Spectra" target="_blank" rel="noopener noreferrer">
+              <span class="px-icon" style="--icon:url('../assets/pixel-icons/external-link.svg')" aria-hidden="true"></span>
+              <span>GitHub</span>
+            </a>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Minimal Editorial Footer (Horizon-style 3 columns) -->
+  <!-- Minimal Editorial Footer -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">

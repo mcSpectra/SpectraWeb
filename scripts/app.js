@@ -4,138 +4,68 @@
   const INSTALLER_FILENAME = 'SpectraSetup.exe';
   const LFS_MEDIA_URL = 'https://media.githubusercontent.com/media/MineShprot1/SpectraWeb/main/downloads/SpectraSetup.exe';
   const LOCAL_INSTALLER_URL = 'downloads/SpectraSetup.exe';
-  const REPO_URL = 'https://github.com/MineShprot1/Spectra';
-
-  const RELEASES = [
-    {
-      version: '0.30.0',
-      date: 'Актуальная ветка',
-      tag: 'Latest · Stable',
-      platform: 'Windows x64 · Исходники / Actions',
-      size: 'GitHub',
-      hasExe: false,
-      title: 'Обновлённый интерфейс, быстрый обзор и каналы обновлений',
-      desc: 'Переработанные разделы «Версии» и «Обзор» с боковой панелью категорий и карточкой «В центре внимания», единый переключатель Java / Bedrock и стабильная работа с каналами.'
-    },
-    {
-      version: '0.28.2',
-      date: '11 нояб. 2026',
-      tag: 'Installer EXE',
-      platform: 'Windows 10/11 x64 · Self-contained (.NET 8)',
-      size: '226.4 МБ',
-      hasExe: true,
-      title: 'Автономный установщик SpectraSetup.exe',
-      desc: 'Готовый инсталлятор Windows x64 с встроенным .NET 8 Runtime. Устанавливает лаунчер в Program Files и не включает личные ключи или локальные данные.'
-    },
-    {
-      version: '0.28.1',
-      date: '01 нояб. 2026',
-      tag: 'Channels & DPAPI',
-      platform: 'Windows x64 · Исходники',
-      size: 'GitHub',
-      hasExe: false,
-      title: 'Разделение стабильного и тестового каналов',
-      desc: 'Проверка launcher-channel.json, регистрация установки через Windows DPAPI и одноразовые ключи доступа для тестовых сборок.'
-    },
-    {
-      version: '0.27.0',
-      date: '30 окт. 2026',
-      tag: 'Tray & Toasts',
-      platform: 'Windows x64 · Исходники',
-      size: 'GitHub',
-      hasExe: false,
-      title: 'Стек десктопных уведомлений и системный трей',
-      desc: 'До 3 одновременных карточек уведомлений с очередью, звуковым сигналом и фоновой работой социальных событий в трее.'
-    },
-    {
-      version: '0.26.0',
-      date: '29 окт. 2026',
-      tag: 'Theme Studio',
-      platform: 'Windows x64 · Исходники',
-      size: 'GitHub',
-      hasExe: false,
-      title: 'Theme Studio и кастомизация интерфейса',
-      desc: 'Редактор градиентов до 16 точек, собственные шрифты, пользовательский CSS, PNG-иконки и перемещаемая панель навигации.'
-    },
-    {
-      version: '0.23.0',
-      date: '29 окт. 2026',
-      tag: 'Performance',
-      platform: 'Windows x64 · Исходники',
-      size: 'GitHub',
-      hasExe: false,
-      title: 'Общий кэш библиотек и безопасный Bedrock',
-      desc: 'Переиспользование Minecraft assets и JAR-библиотек между сборками, чтение иконок Forge/NeoForge/Quilt и защита от повреждённых ZIP/JAR.'
-    },
-    {
-      version: '0.19.0',
-      date: '17 окт. 2026',
-      tag: 'Friends & Party',
-      platform: 'Windows x64 · Исходники',
-      size: 'GitHub',
-      hasExe: false,
-      title: 'Друзья, E2E-чаты и Party-туннели',
-      desc: 'Совместная игра через Party-туннели, обмен сборками с друзьями и шифрование переписки на базе libsodium.'
-    },
-    {
-      version: '0.14.0',
-      date: '13 окт. 2026',
-      tag: 'Bedrock',
-      platform: 'Windows x64 · Исходники',
-      size: 'GitHub',
-      hasExe: false,
-      title: 'Поддержка Minecraft Bedrock Edition',
-      desc: 'Добавлен каталог и установка версий Bedrock, чтение состава модпаков Modrinth и перемещаемая навигация.'
-    }
-  ];
 
   const I18N_EN = {
     nav_about: 'About',
+    nav_unique: 'Unique',
+    nav_custom: 'Customization',
     nav_features: 'Features',
-    nav_versions: 'Versions',
-    nav_download: 'Download',
     nav_cta: 'Download',
-    hero_kicker: 'Written in C# / .NET 8 · WPF + WebView2 · Spectra 0.30.0',
+    hero_kicker: 'C# / .NET 8 · WPF + WebView2 · Spectra 0.30.0',
     hero_line1: 'The Minecraft launcher,',
-    hero_line2: 'built without clutter.',
-    hero_lead: 'Spectra brings together Java & Bedrock Edition, isolated modpack instances, Modrinth & CurseForge catalogs, 3D skins, and E2E Party tunnels — in a fast, open-source Windows client.',
+    hero_line2: 'built to adapt to you.',
+    hero_lead: 'Run multiple Minecraft clients at once, craft custom themes with your own CSS and fonts, manage Java & Bedrock Edition, browse Modrinth & CurseForge, and play over E2E Party tunnels — in a fast native Windows client.',
     hero_download: 'Download the launcher',
     hero_source: 'View the source',
-    hero_all_downloads: 'All versions & SHA-256 →',
+    hero_dotnet: '.NET 8 bundled',
     about_eyebrow: 'ABOUT',
-    about_title: 'Both Minecraft editions. One library.',
-    about_lead: 'Spectra is built on C# / .NET 8 with a native WPF window and a crisp WebView2 interface. Game files, shared library caches and instances stay clean and transparent.',
-    stat_1: 'Full Mojang manifest (Alpha through 26.x) plus Bedrock Edition catalog.',
-    stat_2: 'Automatic installation of Fabric, Quilt, Forge and NeoForge.',
-    stat_3: 'Modpacks, mods, shaders and resource packs from both catalogs.',
+    about_title: 'Both Minecraft editions. Full control.',
+    about_lead: 'Spectra is built on C# / .NET 8 with a native WPF window and a crisp WebView2 interface. No ads or closed clouds — just your instances, shared library caches and complete freedom to customize.',
+    stat_1: 'Launch multiple Minecraft clients simultaneously without conflicts.',
+    stat_2: 'Built-in themes, Theme Studio, 16-stop gradients and custom CSS.',
+    stat_3: 'Full Mojang manifest (Alpha to 26.x) plus Bedrock Edition catalog.',
     stat_4: 'Full UI localization and a custom pixel typeface.',
     p1_t: 'Your own Microsoft copy',
     p1_d: 'Authentication runs in your system browser (MSAL) and local sessions are encrypted with Windows DPAPI. Access tokens never touch the HTML layer.',
     p2_t: 'Native .NET 8 on Windows',
-    p2_d: 'The installer bundles its own .NET 8 Runtime. Shared asset and library caches save disk space while Java (Adoptium) installs automatically.',
+    p2_d: 'The installer already bundles .NET 8 Runtime. Shared asset and library caches save disk space while Java (Adoptium) installs automatically.',
     p3_t: 'Open source',
-    p3_d: 'All source code is public on GitHub. Installer builds exclude personal API keys, accounts and local developer data.',
+    p3_d: 'All source code is public on GitHub. Installer builds never include personal API keys, accounts or local developer data.',
+    uniq_eyebrow: 'UNIQUE FEATURES',
+    uniq_title: 'What ordinary launchers don’t do.',
+    uniq_lead: 'Spectra removes everyday limits — from running multiple game clients in parallel to built-in P2P Party tunnels.',
+    u1_t: 'Launch multiple clients at once',
+    u1_d: 'Need to test a server, run two modpacks side-by-side, or open a second window? Spectra provides a dedicated multi-launch button right on each instance card and in Quick Launch — with independent processes and live logs.',
+    u2_t: 'Custom themes & Theme Studio',
+    u2_d: 'Switch between built-in looks — Spectra, Liquid Glass, Steam, Minecraft, Windows 11, Frutiger Aero — or design your own in the built-in Live Editor with instant preview and JSON export/import.',
+    u3_t: 'Party tunnels & pack sharing',
+    u3_d: 'Play local worlds with friends without port forwarding or third-party VPNs: Party tunnels, live friend presence, libsodium E2E encrypted chat and one-click modpack sharing.',
+    u4_t: 'Unified Java & Bedrock hub',
+    u4_d: 'Launch any Java Edition version (from Alpha/Beta to 26.x) and manage Minecraft Bedrock Edition versions in one window with safe package extraction.',
+    cust_eyebrow: 'DEEP CUSTOMIZATION',
+    cust_title: 'Reshape the look down to the last pixel.',
+    cust_lead: 'Spectra goes far beyond a single accent color — control geometry, navigation placement, gradients, fonts, icons and CSS.',
+    c1_t: 'Movable navigation & layouts',
+    c1_d: 'Dock navigation on the top, bottom, left or right, switch list density (cards, large tiles, compact rows) and adjust UI scale.',
+    c2_t: '16-stop gradients & presets',
+    c2_d: 'Build multi-stop gradients at any angle — unified across the window or independently for top bar, footer and HUD, saving up to 50 presets.',
+    c3_t: 'Custom fonts, icons & CSS',
+    c3_d: 'Import your own TTF/OTF/WOFF/WOFF2 fonts separately for headings and body, swap any UI icon with your own PNG, and layer custom CSS over any theme.',
     feat_eyebrow: 'CAPABILITIES',
-    feat_title: 'Thought through to the details.',
-    feat_lead: 'From mod management and NBT world inspection to playing with friends over encrypted tunnels.',
+    feat_title: 'Built for everyday play.',
+    feat_lead: 'Everything you need for smooth modpacks, worlds, profile management and performance.',
     f1_t: 'Isolated instances & content',
-    f1_d: 'Separate .minecraft directory per instance, one-click mod toggling, NBT world/server readers, screenshot gallery and live logs with .gz support.',
+    f1_d: 'Separate .minecraft directory per instance, automatic Fabric/Quilt/Forge/NeoForge installers, NBT world/server readers, zoomable screenshots and live .gz logs.',
     f2_t: 'Modrinth & CurseForge browse',
-    f2_d: 'Search and install modpacks, mods, shaders and resource packs with automatic dependency resolution and local .mrpack / ZIP import.',
-    f3_t: 'Friends, E2E chat & Party',
-    f3_d: 'Live friend presence, one-click pack sharing, libsodium E2E encrypted chat, Party P2P tunnels and desktop tray notifications.',
-    f4_t: 'Profile, 3D skins & GPU',
-    f4_d: 'Rotatable 3D skin viewer (64×64 / 64×32), local PNG skin library, cape management, Crafty.gg history, plus Windows GPU preference and Xms/Xmx.',
-    ver_eyebrow: 'VERSION LIST',
-    ver_title: 'Spectra Release History',
-    ver_lead: 'Key milestones from Bedrock support and Party tunnels to the latest 0.30.0 branch.',
-    dl_eyebrow: 'DOWNLOADS',
-    dl_title: 'Download Spectra',
-    dl_lead: 'Pick a release from the list below. The standalone Windows x64 installer already bundles .NET 8 Runtime.',
-    copy_hash: 'Copy',
-    req_eyebrow: 'REQUIREMENTS',
-    req_text: 'Windows 10 / 11 (x64) and Microsoft Edge WebView2 Runtime (built into Windows 11). Instances and accounts are stored in %LOCALAPPDATA%\\Spectra.',
-    req_webview: 'Get WebView2 Runtime →',
+    f2_d: 'Search and install modpacks, mods, shaders and resource packs with automatic dependencies, pack contents preview and local .mrpack / ZIP import.',
+    f3_t: 'Smart Java & GPU preference',
+    f3_d: 'Automatic Eclipse Temurin / Adoptium downloads per Minecraft version, Xms/Xmx memory tuning and Windows GPU preference directly for Java.',
+    f4_t: 'Profile, 3D skins & tray',
+    f4_d: 'Rotatable 3D skin viewer (64×64 / 64×32), local PNG skin collection, Minecraft Services cape control, Crafty.gg history and quiet system tray notifications.',
+    cta_eyebrow: 'READY TO PLAY',
+    cta_title: 'Try Spectra on Windows',
+    cta_desc: 'Standalone SpectraSetup.exe installer (226.4 MB) with bundled .NET 8 Runtime. Instances and accounts stay safely in %LOCALAPPDATA%\\Spectra.',
+    cta_btn: 'Download SpectraSetup.exe',
     ft_who_t: 'Who makes it',
     ft_who_d: 'Spectra is an independent open-source Minecraft launcher for Windows developed in MineShprot1/Spectra.',
     ft_lic_t: 'Licences & services',
@@ -170,88 +100,6 @@
     toastTimer = setTimeout(() => { toast.hidden = true; }, duration);
   }
 
-  function renderHistoryList() {
-    $('#versionHistoryList').innerHTML = RELEASES.map(r => `
-      <article class="history-item">
-        <div>
-          <span class="ver-code">v${r.version}</span>
-          <span class="history-date">${r.date}</span>
-        </div>
-        <div class="history-body">
-          <h3>${r.title}</h3>
-          <p>${r.desc}</p>
-        </div>
-        <div>
-          <span class="pill ${r.hasExe ? 'accent' : ''}">${r.tag}</span>
-        </div>
-      </article>
-    `).join('');
-  }
-
-  function renderDownloadList(query = '') {
-    const q = query.trim().toLowerCase();
-    const dlUrl = resolveDownloadUrl();
-
-    // Put the direct EXE installer version first, then 0.30.0 and others
-    const ordered = [
-      RELEASES.find(r => r.hasExe),
-      ...RELEASES.filter(r => !r.hasExe)
-    ].filter(Boolean);
-
-    const filtered = ordered.filter(r => {
-      if (!q) return true;
-      return r.version.toLowerCase().includes(q)
-        || r.title.toLowerCase().includes(q)
-        || r.tag.toLowerCase().includes(q)
-        || r.platform.toLowerCase().includes(q);
-    });
-
-    const host = $('#downloadVersionsList');
-    if (!filtered.length) {
-      host.innerHTML = `<div class="dl-row"><p>Версии по запросу не найдены.</p></div>`;
-      return;
-    }
-
-    const dlLabel = state.lang === 'en' ? 'Download' : 'Скачать';
-    const dlExeLabel = state.lang === 'en' ? 'Download EXE' : 'Скачать EXE';
-
-    host.innerHTML = filtered.map(r => {
-      const btnHref = r.hasExe ? dlUrl : `${REPO_URL}/blob/main/CHANGES-${r.version}.md`;
-      const isDirect = r.hasExe;
-      return `
-        <article class="dl-row ${isDirect ? 'featured' : ''}">
-          <div class="dl-row-brand">
-            <img src="assets/spectra-logo.png" alt="">
-            <div>
-              <span class="ver-code">Spectra ${r.version}</span>
-              <span class="history-date">${r.date}</span>
-            </div>
-          </div>
-          <div class="dl-row-meta">
-            <span class="pill ${isDirect ? 'mint' : ''}">${r.tag}</span>
-            <span>${r.platform}</span>
-            <span>·</span>
-            <span>${r.size}</span>
-          </div>
-          <div class="dl-row-actions">
-            ${isDirect
-              ? `<a class="btn btn-primary btn-sm js-download-exe" href="${btnHref}" download="${INSTALLER_FILENAME}">
-                   <span class="px-icon" style="--icon:url('../assets/pixel-icons/download.svg')" aria-hidden="true"></span>
-                   <span>${dlExeLabel}</span>
-                 </a>`
-              : `<a class="btn btn-sm" href="${r.version === '0.30.0' ? REPO_URL : btnHref}" target="_blank" rel="noopener noreferrer">
-                   <span class="px-icon" style="--icon:url('../assets/pixel-icons/download.svg')" aria-hidden="true"></span>
-                   <span>${dlLabel}</span>
-                 </a>`
-            }
-          </div>
-        </article>
-      `;
-    }).join('');
-
-    wireDownloadLinks();
-  }
-
   function wireDownloadLinks() {
     const dlUrl = resolveDownloadUrl();
     $$('.js-download-exe').forEach(link => {
@@ -278,13 +126,11 @@
       if (!ruOriginals.has(el)) ruOriginals.set(el, el.textContent);
       el.textContent = state.lang === 'en' && I18N_EN[key] ? I18N_EN[key] : ruOriginals.get(el);
     });
-
-    renderDownloadList($('#dlSearch').value);
   }
 
   function setupScroll() {
     const header = $('#siteHeader');
-    const sections = ['about', 'features', 'versions', 'download']
+    const sections = ['about', 'unique', 'customization', 'features']
       .map(id => document.getElementById(id))
       .filter(Boolean);
 
@@ -320,23 +166,9 @@
   }
 
   function init() {
-    renderHistoryList();
-    renderDownloadList();
     applyLanguage(state.lang);
     wireDownloadLinks();
     setupScroll();
-
-    $('#dlSearch').addEventListener('input', e => renderDownloadList(e.target.value));
-
-    $('#copyHashBtn').addEventListener('click', async () => {
-      const hash = $('#sha256Code').textContent.trim();
-      try {
-        await navigator.clipboard.writeText(hash);
-        showToast(state.lang === 'en' ? 'SHA-256 copied to clipboard' : 'SHA-256 скопирован в буфер обмена');
-      } catch {
-        showToast(hash);
-      }
-    });
 
     const mobileBtn = $('#mobileMenuBtn');
     const siteNav = $('#siteNav');

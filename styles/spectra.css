@@ -538,6 +538,11 @@ input:focus-visible {
   border-color: var(--border-strong);
 }
 
+.feature-block.highlight {
+  border-left-color: var(--accent);
+  background: #112033;
+}
+
 .feature-block-head {
   display: flex;
   align-items: center;
@@ -562,160 +567,29 @@ input:focus-visible {
   padding-top: 8px;
 }
 
-/* ==========================================
-   LIST 1: SPECTRA VERSIONS / RELEASE HISTORY
-   ========================================== */
-.version-history {
-  display: flex;
-  flex-direction: column;
-  border-top: 1px solid var(--border);
-}
-
-.history-item {
-  display: grid;
-  grid-template-columns: 160px minmax(0, 1fr) auto;
-  gap: 24px;
-  align-items: baseline;
-  padding: 22px 16px;
-  border-bottom: 1px solid var(--border);
-  transition: background-color 0.15s ease;
-}
-
-.history-item:hover {
-  background: rgba(162, 202, 245, 0.035);
-}
-
-.ver-code {
-  font-size: 17px;
-  color: #ffffff;
-}
-
-.history-date {
-  display: block;
-  font-size: 12px;
-  color: var(--muted-soft);
-  margin-top: 3px;
-}
-
-.history-body h3 {
-  font-size: 15px;
-  margin-bottom: 5px;
-}
-
-.history-body p {
-  font-size: 13.5px;
-}
-
-/* ==========================================
-   LIST 2 (BOTTOM): DOWNLOADABLE VERSIONS LIST
-   ========================================== */
-.dl-list-header {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 20px;
-  margin-bottom: 32px;
-  flex-wrap: wrap;
-}
-
-.dl-search {
-  width: min(300px, 100%);
-  height: 40px;
-  background: var(--bg-subtle);
+/* Final CTA Banner */
+.cta-banner {
+  margin-top: 56px;
+  padding: 36px 34px;
+  background: linear-gradient(110deg, #122236, #0d1726);
   border: 1px solid var(--border-strong);
-  color: var(--text);
-  padding: 0 14px;
-  font-family: var(--font-body);
-  font-size: 13.5px;
-}
-
-.dl-versions-list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-bottom: 28px;
-}
-
-.dl-row {
-  display: grid;
-  grid-template-columns: minmax(190px, 0.9fr) minmax(0, 1.4fr) auto;
-  gap: 20px;
-  align-items: center;
-  padding: 20px 24px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  transition: border-color 0.16s ease;
-}
-
-.dl-row:hover {
-  border-color: var(--border-strong);
-}
-
-.dl-row.featured {
-  border-color: var(--border-strong);
   border-left: 3px solid var(--accent);
-  background: #122135;
-}
-
-.dl-row-brand {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.dl-row-brand img {
-  width: 34px;
-  height: 34px;
-  padding: 4px;
-  background: var(--bg-subtle);
-  border: 1px solid var(--border);
-}
-
-.dl-row-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 14px;
-  align-items: center;
-  font-size: 13px;
-  color: var(--muted);
-}
-
-.dl-row-actions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-/* SHA-256 & Install Info Bar */
-.dl-meta-bar {
-  display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(260px, 0.7fr);
-  gap: 20px;
-  align-items: start;
-}
-
-.checksum-panel,
-.req-panel {
-  padding: 22px 24px;
-  background: var(--bg-subtle);
-  border: 1px solid var(--border);
-}
-
-.checksum-line {
-  margin-top: 10px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 28px;
   flex-wrap: wrap;
 }
 
-.checksum-line code {
-  font-family: Consolas, monospace;
-  font-size: 11.5px;
-  color: var(--mint);
-  word-break: break-all;
+.cta-banner > div:first-child {
+  max-width: 600px;
+}
+
+.cta-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
 }
 
 /* ==========================================
