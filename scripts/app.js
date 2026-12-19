@@ -10,7 +10,7 @@
       id: 'dark',
       name: { ru: 'Спектра (Тёмная)', en: 'Spectra (Dark)' },
       desc: { ru: 'Квадратная геометрия, пиксельный шрифт SpectraPixel и стеклянные панели.', en: 'Square geometry, SpectraPixel font and crisp glass surfaces.' },
-      bg: '#090e18', panel: '#172333', accent: '#9fc8f3'
+      bg: '#080d16', panel: '#142334', accent: '#9fc8f3'
     },
     {
       id: 'light',
@@ -22,7 +22,7 @@
       id: 'liquid',
       name: { ru: 'Liquid Glass', en: 'Liquid Glass' },
       desc: { ru: 'Матовое полупрозрачное стекло, мягкие скругления и спокойные блики.', en: 'Frosted translucent glass, soft radii and calm highlights.' },
-      bg: '#121923', panel: '#202a38', accent: '#70b3ff'
+      bg: '#111822', panel: '#202a38', accent: '#70b3ff'
     },
     {
       id: 'minecraft',
@@ -33,7 +33,7 @@
     {
       id: 'steam',
       name: { ru: 'Steam', en: 'Steam' },
-      desc: { ru: 'Классический десктопный клиент: холодный графит, синий акцент и зелёный Play.', en: 'Desktop client palette: slate surfaces, blue nav and green Play.' },
+      desc: { ru: 'Классический десктопный клиент: графит, синий акцент и зелёный Play.', en: 'Desktop client palette: slate surfaces, blue accent and green Play.' },
       bg: '#171d25', panel: '#242930', accent: '#1a9fff'
     },
     {
@@ -56,139 +56,116 @@
       badge: 'Latest Installer',
       items: [
         '<strong>Актуальный автономный установщик SpectraSetup.exe:</strong> включает полный лаунчер и .NET 8 Runtime для Windows x64.',
-        '<strong>Чистая сборка без личных данных:</strong> локальные ключи, сессии и пользовательские файлы исключены из дистрибутива.'
+        '<strong>Чистая сборка:</strong> локальные ключи, сессии и личные данные исключены из дистрибутива.'
       ]
     },
     {
       version: '0.28.1',
       badge: 'Channels & Updates',
       items: [
-        '<strong>Разделение каналов обновлений:</strong> стабильный и тестовый каналы проверяют явный <code>launcher-channel.json</code> и сверяют версию собранного EXE.',
-        '<strong>Регистрация установки через Windows DPAPI:</strong> безопасный переход между стабильной и тестовой ветками без хранения токенов в клиенте.'
+        '<strong>Разделение каналов обновлений:</strong> стабильный и тестовый каналы проверяют <code>launcher-channel.json</code> и версию собранного EXE.',
+        '<strong>Регистрация установки через Windows DPAPI:</strong> безопасный переход между ветками без хранения токенов в клиенте.'
       ]
     },
     {
       version: '0.27.0',
       badge: 'Notifications & Tray',
       items: [
-        '<strong>Стек нативных уведомлений:</strong> до 3 карточек одновременно с очередью, звуковым оповещением и быстрым сворачиванием.',
-        '<strong>Улучшенный системный трей:</strong> фоновая работа социальных уведомлений и быстрый возврат в окно лаунчера.'
+        '<strong>Стек нативных уведомлений:</strong> до 3 карточек одновременно с очередью и звуковым оповещением.',
+        '<strong>Улучшенный системный трей:</strong> фоновые социальные уведомления и быстрый возврат в окно.'
       ]
     },
     {
       version: '0.26.0',
       badge: 'Theme Studio',
       items: [
-        '<strong>Theme Studio и Live Editor:</strong> настройка градиентов до 16 цветовых точек, пресеты, пользовательские шрифты, PNG-иконки и CSS.',
-        '<strong>Обновлённые темы Liquid Glass и Frutiger Aero:</strong> улучшенная читаемость, контраст и плавность анимаций.'
+        '<strong>Theme Studio и Live Editor:</strong> градиенты до 16 точек, пресеты, пользовательские шрифты, PNG-иконки и CSS.',
+        '<strong>Обновлённые Liquid Glass и Frutiger Aero:</strong> улучшенный контраст и плавность анимаций.'
       ]
     },
     {
       version: '0.23.0',
-      badge: 'Performance & Storage',
+      badge: 'Performance',
       items: [
-        '<strong>Общий кэш библиотек:</strong> Minecraft assets, Java и JAR-библиотеки переиспользуются между сборками без дублирования.',
-        '<strong>Безопасная распаковка Bedrock и устойчивый парсер модов:</strong> чтение иконок Forge, NeoForge, Quilt и защита от битых ZIP/JAR.'
+        '<strong>Общий кэш библиотек:</strong> Minecraft assets, Java и JAR-библиотеки переиспользуются между сборками.',
+        '<strong>Безопасная распаковка Bedrock:</strong> устойчивый парсер иконок Forge, NeoForge и Quilt.'
       ]
     },
     {
       version: '0.19.0',
       badge: 'Friends & Party',
       items: [
-        '<strong>Друзья и Party-туннели:</strong> совместная игра с друзьями, чаты с E2E-шифрованием libsodium и передача сборок в один клик.'
-      ]
-    },
-    {
-      version: '0.14.0',
-      badge: 'Bedrock & Navigation',
-      items: [
-        '<strong>Каталог Minecraft Bedrock Edition:</strong> просмотр и установка версий Bedrock рядом с Java Edition.',
-        '<strong>Перемещаемая навигация и состав модпаков:</strong> панель навигации сверху/снизу/слева/справа и предпросмотр состава модпаков Modrinth.'
+        '<strong>Друзья и Party-туннели:</strong> совместная игра, чаты с E2E-шифрованием libsodium и передача сборок в один клик.'
       ]
     }
   ];
 
   const I18N_EN = {
-    boot_sub: 'Initializing Spectra interface v0.28.2…',
     theme_pop_title: 'INTERFACE THEME',
-    nav_home: 'HOME',
-    nav_features: 'FEATURES',
-    nav_themes: 'THEMES',
-    nav_changelog: 'CHANGELOG',
-    nav_download: 'DOWNLOAD',
-    nav_cta: 'DOWNLOAD EXE',
-    hero_eyebrow: 'MINECRAFT LAUNCHER · WINDOWS X64',
-    hero_title: 'Your entire Minecraft collection in one window',
-    hero_desc: 'Spectra brings together Java & Bedrock Edition, isolated modpack instances, Modrinth & CurseForge catalogs, 3D skin studio, E2E friends & Party tunnels, and 7 live themes.',
+    nav_home: 'Home',
+    nav_features: 'Features',
+    nav_themes: 'Themes',
+    nav_changelog: 'Changelog',
+    nav_download: 'Download',
+    nav_cta: 'Download',
+    hero_eyebrow: 'MINECRAFT LAUNCHER · WINDOWS 10 / 11 X64',
+    hero_title: 'Your entire Minecraft collection in one sleek window',
+    hero_desc: 'Spectra combines Java & Bedrock Edition, isolated modpack instances, Modrinth & CurseForge catalogs, 3D skins, E2E Party tunnels, and 7 live themes.',
     hero_download: 'Download SpectraSetup.exe',
     hero_try_themes: 'Try Live Themes',
-    hero_features: 'Explore Features',
-    installer_card_title: 'Spectra Installer',
-    spec_version: 'Version',
-    spec_size: 'Size',
-    spec_runtime: 'Runtime',
-    spec_editions: 'Editions',
-    spec_details: 'SHA-256 & Install Guide',
-    stat_1: 'Both Minecraft editions inside one unified library',
-    stat_2: 'Fabric, Quilt, Forge & NeoForge auto-installation',
-    stat_3: 'Spectra, Liquid Glass, Steam, Aero, Minecraft + CSS',
-    stat_4: 'Full localization and custom pixel typeface',
-    preview_eyebrow: 'INTERACTIVE PREVIEW',
-    preview_title: 'Try the launcher interface right here',
-    preview_hint: 'Switch tabs and click "Play"',
     mock_tab_instances: 'INSTANCES',
     mock_tab_versions: 'VERSIONS',
     mock_tab_discover: 'DISCOVER',
     mock_tab_profile: 'PROFILE',
     mock_play: 'Play',
-    feat_eyebrow: 'ARCHITECTURE & CAPABILITIES',
+    stat_1: 'Both Minecraft editions inside one unified library',
+    stat_2: 'Fabric, Quilt, Forge & NeoForge auto-installation',
+    stat_3: 'Spectra, Liquid Glass, Steam, Aero, Minecraft + CSS',
+    stat_4: 'Full localization and custom pixel typeface',
+    feat_eyebrow: 'CAPABILITIES',
     feat_title: 'Everything you need to play comfortably',
     f_all: 'All',
-    f_play: 'Games & Instances',
+    f_play: 'Instances',
     f_catalog: 'Catalogs',
     f_social: 'Social',
     f_ui: 'Customization',
     themes_eyebrow: 'LIVE PREVIEW',
-    themes_title: 'Spectra Interface Themes',
-    themes_hint: 'Click any theme card to transform the entire site',
+    themes_title: 'Make it yours',
+    themes_desc: 'Click any theme below — the entire website and launcher preview morph immediately, just like inside Spectra settings.',
     log_eyebrow: 'RELEASE HISTORY',
-    log_title: 'Changelog',
+    log_title: 'What’s new in Spectra',
     dl_eyebrow: 'WINDOWS INSTALLER',
     dl_title: 'Download Spectra Launcher',
-    dl_sub: 'Self-contained Windows x64 installer. Bundles the launcher and its own .NET 8 Runtime — no separate .NET installation required.',
+    dl_sub: 'Self-contained Windows x64 installer. Bundles the launcher and its own .NET 8 Runtime — no separate .NET install required.',
     dl_btn: 'Download SpectraSetup.exe (226.4 MB)',
     dl_source: 'Source code on GitHub',
     copy_hash: 'Copy',
-    install_steps_title: 'Installation Steps',
-    step_1_t: 'Run SpectraSetup.exe',
-    step_1_d: 'The installer requests administrator privileges and suggests Program Files as the parent directory.',
-    step_2_t: 'Choose folder & shortcuts',
-    step_2_d: 'Creates a Spectra folder inside the chosen path; instances and accounts stay safely in %LOCALAPPDATA%\\Spectra.',
+    step_1_t: 'Run the installer',
+    step_1_d: 'SpectraSetup.exe asks for admin rights and suggests Program Files.',
+    step_2_t: 'Choose shortcuts',
+    step_2_d: 'Creates a Spectra folder; instances and accounts stay in %LOCALAPPDATA%\\Spectra.',
     step_3_t: 'Sign in with Microsoft',
-    step_3_d: 'Authentication happens in your system browser and tokens are protected with Windows DPAPI.',
-    req_title: 'REQUIREMENTS & DETAILS',
+    step_3_d: 'System browser login with Windows DPAPI token protection.',
+    req_title: 'REQUIREMENTS',
     req_os: 'OS',
     req_file: 'File',
-    req_ver: 'Build Version',
-    req_size: 'File Size',
-    req_included: 'Bundled in installer',
-    req_webview: 'Built into Windows 11',
-    req_data: 'Data Folder',
+    req_ver: 'Version',
+    req_size: 'Size',
+    req_included: 'Bundled',
+    req_webview: 'Built into Win 11',
     req_note: 'If Microsoft Edge WebView2 Runtime is missing on Windows 10, install it from Microsoft.',
     req_webview_link: 'Get WebView2 Runtime',
-    quick_title: 'QUICK DOWNLOAD',
-    quick_btn: 'Install'
+    footer_disclaimer: 'Spectra is an independent open-source launcher. Not an official Mojang or Microsoft product.'
   };
 
   const state = {
-    route: 'home',
     theme: localStorage.getItem('spectraWebTheme') || 'dark',
     lang: localStorage.getItem('spectraWebLang') || 'ru'
   };
 
   const ruOriginals = new Map();
   let toastTimer = null;
-  let progressTimer = null;
+  let mockTimer = null;
 
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -203,39 +180,13 @@
 
   function showToast(message, loading = false, duration = 3200) {
     const toast = $('#toast');
-    const msg = $('#toastMessage');
-    const spinner = $('#toastSpinner');
-    msg.textContent = message;
-    spinner.hidden = !loading;
+    $('#toastMessage').textContent = message;
+    $('#toastSpinner').hidden = !loading;
     toast.hidden = false;
     clearTimeout(toastTimer);
     if (duration > 0) {
       toastTimer = setTimeout(() => { toast.hidden = true; }, duration);
     }
-  }
-
-  function setStatus(text, progress = null) {
-    $('#statusText').textContent = text;
-    if (progress !== null) {
-      $('#progressBar').style.width = `${progress}%`;
-      $('#progressText').textContent = progress > 0 && progress < 100 ? `${progress}%` : '';
-    }
-  }
-
-  function animateProgress(label, doneText) {
-    clearInterval(progressTimer);
-    let pct = 8;
-    setStatus(label, pct);
-    progressTimer = setInterval(() => {
-      pct = Math.min(100, pct + Math.floor(Math.random() * 18 + 12));
-      setStatus(label, pct);
-      if (pct >= 100) {
-        clearInterval(progressTimer);
-        setTimeout(() => {
-          setStatus(doneText, 0);
-        }, 650);
-      }
-    }, 180);
   }
 
   function applyTheme(themeId, silent = false) {
@@ -245,18 +196,12 @@
     localStorage.setItem('spectraWebTheme', valid.id);
 
     $('#activeThemeLabel').textContent = valid.name[state.lang] || valid.name.ru;
-
-    $$('.theme-card').forEach(card => {
-      card.classList.toggle('active', card.dataset.themeId === valid.id);
-    });
-    $$('.theme-pop-item').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.themeId === valid.id);
-    });
+    $$('.theme-card').forEach(card => card.classList.toggle('active', card.dataset.themeId === valid.id));
+    $$('.theme-pop-item').forEach(btn => btn.classList.toggle('active', btn.dataset.themeId === valid.id));
 
     if (!silent) {
       const prefix = state.lang === 'en' ? 'Theme applied: ' : 'Применена тема: ';
       showToast(prefix + (valid.name[state.lang] || valid.name.ru));
-      setStatus(prefix + (valid.name[state.lang] || valid.name.ru));
     }
   }
 
@@ -264,8 +209,8 @@
     const grid = $('#themeGrid');
     const pop = $('#themePopList');
 
-    grid.innerHTML = THEMES.map((t, idx) => `
-      <button type="button" class="glass theme-card stagger-item ${t.id === state.theme ? 'active' : ''}" data-theme-id="${t.id}" style="--i:${idx}">
+    grid.innerHTML = THEMES.map(t => `
+      <button type="button" class="glass theme-card ${t.id === state.theme ? 'active' : ''}" data-theme-id="${t.id}">
         <span class="mini-window" style="--preview-bg:${t.bg};--preview-panel:${t.panel};--preview-accent:${t.accent}">
           <i class="mini-title"></i>
           <i class="mini-nav"></i>
@@ -309,35 +254,19 @@
     });
 
     if (!filtered.length) {
-      list.innerHTML = `<div class="glass panel" style="padding:28px;text-align:center"><p style="margin:0">${state.lang === 'en' ? 'No matching releases found.' : 'Совпадений в журнале изменений не найдено.'}</p></div>`;
+      list.innerHTML = `<div class="glass release-card" style="grid-column:1/-1;text-align:center"><p>${state.lang === 'en' ? 'No matching releases found.' : 'Совпадений в журнале изменений не найдено.'}</p></div>`;
       return;
     }
 
     list.innerHTML = filtered.map((rel, idx) => `
-      <article class="glass release-card stagger-item" style="--i:${idx}">
+      <article class="glass release-card">
         <div class="release-head">
-          <h2>Spectra ${rel.version}</h2>
+          <h3>Spectra ${rel.version}</h3>
           <span class="pill ${idx === 0 ? 'mint' : ''}">${rel.badge}</span>
         </div>
         <ul>${rel.items.map(item => `<li>${item}</li>`).join('')}</ul>
       </article>
     `).join('');
-  }
-
-  function navigate(routeId, updateHash = true) {
-    const target = $(`#page-${routeId}`) ? routeId : 'home';
-    state.route = target;
-
-    $$('.page-view').forEach(sec => sec.classList.toggle('active', sec.id === `page-${target}`));
-    $$('#navigation .nav-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.route === target));
-
-    $('#main').scrollTo({ top: 0, behavior: 'smooth' });
-    if (updateHash && window.location.hash !== `#${target}`) {
-      history.replaceState(null, '', `#${target}`);
-    }
-
-    const readyText = state.lang === 'en' ? 'Ready for adventure' : 'Готов к приключениям';
-    setStatus(readyText);
   }
 
   function applyLanguage(lang) {
@@ -356,43 +285,61 @@
 
     const activeTheme = THEMES.find(t => t.id === state.theme) || THEMES[0];
     $('#activeThemeLabel').textContent = activeTheme.name[state.lang] || activeTheme.name.ru;
+    $('#mockStatusText').textContent = state.lang === 'en' ? 'Ready for adventure' : 'Готов к приключениям';
     renderThemes();
-    setStatus(state.lang === 'en' ? 'Ready for adventure' : 'Готов к приключениям');
   }
 
-  function wireDownloadLinks() {
-    const url = resolveDownloadUrl();
-    $$('.js-download-exe').forEach(link => {
-      link.href = url;
-      link.setAttribute('download', INSTALLER_FILENAME);
-      link.addEventListener('click', () => {
-        const startLabel = state.lang === 'en'
-          ? 'Starting SpectraSetup.exe download (226.4 MB)…'
-          : 'Запуск загрузки SpectraSetup.exe (226.4 МБ)…';
-        const doneLabel = state.lang === 'en'
-          ? 'Installer download started'
-          : 'Загрузка установщика началась';
-        animateProgress(startLabel, doneLabel);
-        showToast(startLabel, true, 3600);
+  function setupScrollEffects() {
+    // Reveal elements on scroll
+    const reveals = $$('.reveal');
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      reveals.forEach(el => obs.observe(el));
+    } else {
+      reveals.forEach(el => el.classList.add('is-visible'));
+    }
+
+    // Scroll-spy active nav links
+    const sections = ['home', 'features', 'themes', 'changelog', 'download']
+      .map(id => document.getElementById(id))
+      .filter(Boolean);
+
+    const onScroll = () => {
+      const y = window.scrollY + 130;
+      let current = 'home';
+      for (const sec of sections) {
+        if (sec.offsetTop <= y) current = sec.id;
+      }
+      $$('.site-nav .nav-link').forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
       });
-    });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
   }
 
   function init() {
-    // Route navigation
-    $$('[data-route]').forEach(el => {
-      el.addEventListener('click', e => {
-        e.preventDefault();
-        navigate(el.dataset.route);
+    // Download links
+    const dlUrl = resolveDownloadUrl();
+    $$('.js-download-exe').forEach(link => {
+      link.href = dlUrl;
+      link.setAttribute('download', INSTALLER_FILENAME);
+      link.addEventListener('click', () => {
+        const msg = state.lang === 'en'
+          ? 'Starting SpectraSetup.exe download (226.4 MB)…'
+          : 'Запуск загрузки SpectraSetup.exe (226.4 МБ)…';
+        showToast(msg, true, 3600);
       });
     });
 
-    window.addEventListener('hashchange', () => {
-      const hashRoute = window.location.hash.replace('#', '').trim();
-      if (hashRoute) navigate(hashRoute, false);
-    });
-
-    // Interactive launcher preview tabs
+    // Interactive launcher mockup tabs
     $$('.mock-tab').forEach(tab => {
       tab.addEventListener('click', () => {
         const id = tab.dataset.mock;
@@ -405,22 +352,34 @@
       });
     });
 
-    // Demo launch buttons inside preview
+    // Demo launch progress inside launcher mockup
     $$('.js-demo-launch').forEach(btn => {
       btn.addEventListener('click', () => {
         const pack = btn.dataset.pack || 'Minecraft';
-        const msg = state.lang === 'en'
-          ? `Preparing ${pack} (Demo Preview)…`
-          : `Подготовка ${pack} (Демо-превью)…`;
-        const done = state.lang === 'en'
-          ? `${pack} is ready — download Spectra to launch!`
-          : `${pack} готов — скачай Spectra для реального запуска!`;
-        animateProgress(msg, done);
-        showToast(done, false, 3400);
+        const bar = $('#mockProgressBar');
+        const status = $('#mockStatusText');
+        clearInterval(mockTimer);
+        let pct = 12;
+        status.textContent = state.lang === 'en' ? `Preparing ${pack}…` : `Подготовка ${pack}…`;
+        bar.style.width = `${pct}%`;
+
+        mockTimer = setInterval(() => {
+          pct = Math.min(100, pct + 22);
+          bar.style.width = `${pct}%`;
+          if (pct >= 100) {
+            clearInterval(mockTimer);
+            const doneMsg = state.lang === 'en'
+              ? `${pack} ready — download Spectra to play!`
+              : `${pack} готов — скачай Spectra для запуска!`;
+            status.textContent = doneMsg;
+            showToast(doneMsg);
+            setTimeout(() => { bar.style.width = '0%'; }, 900);
+          }
+        }, 160);
       });
     });
 
-    // Feature category filter
+    // Feature filters
     $$('#featureFilters .filter-chip').forEach(chip => {
       chip.addEventListener('click', () => {
         const filter = chip.dataset.filter;
@@ -431,14 +390,14 @@
       });
     });
 
-    // Theme popover toggle
+    // Theme popover
     const themeBtn = $('#themeToggleBtn');
     const themePop = $('#themePopover');
     themeBtn.addEventListener('click', e => {
       e.stopPropagation();
-      const willOpen = themePop.hidden;
-      themePop.hidden = !willOpen;
-      themeBtn.setAttribute('aria-expanded', String(willOpen));
+      const open = themePop.hidden;
+      themePop.hidden = !open;
+      themeBtn.setAttribute('aria-expanded', String(open));
     });
     document.addEventListener('click', e => {
       if (!themePop.hidden && !themePop.contains(e.target) && e.target !== themeBtn) {
@@ -447,15 +406,27 @@
       }
     });
 
+    // Mobile menu
+    const mobileBtn = $('#mobileMenuBtn');
+    const siteNav = $('#siteNav');
+    mobileBtn.addEventListener('click', () => {
+      const open = siteNav.classList.toggle('open');
+      mobileBtn.setAttribute('aria-expanded', String(open));
+    });
+    $$('.site-nav .nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        siteNav.classList.remove('open');
+        mobileBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
     // Language switch
     $('#langToggleBtn').addEventListener('click', () => {
       applyLanguage(state.lang === 'ru' ? 'en' : 'ru');
     });
 
     // Changelog search
-    $('#changelogSearch').addEventListener('input', e => {
-      renderChangelog(e.target.value);
-    });
+    $('#changelogSearch').addEventListener('input', e => renderChangelog(e.target.value));
 
     // Copy SHA-256
     $('#copyHashBtn').addEventListener('click', async () => {
@@ -468,48 +439,10 @@
       }
     });
 
-    // Quick dock collapse/expand
-    const quickDock = $('#quickDock');
-    const quickBody = $('#quickBody');
-    const quickToggle = $('#quickToggle');
-    const toggleQuickDock = () => {
-      const collapsed = quickDock.classList.toggle('collapsed');
-      quickBody.hidden = collapsed;
-      quickToggle.textContent = collapsed ? '+' : '−';
-      quickToggle.setAttribute('aria-expanded', String(!collapsed));
-    };
-    quickToggle.addEventListener('click', toggleQuickDock);
-
-    // Decorative launcher window controls
-    $('#winMinBtn').addEventListener('click', toggleQuickDock);
-    $('#winMaxBtn').addEventListener('click', () => {
-      if (!document.fullscreenElement) {
-        document.documentElement.requestFullscreen?.().catch(() => {});
-      } else {
-        document.exitFullscreen?.().catch(() => {});
-      }
-    });
-    $('#winCloseBtn').addEventListener('click', () => {
-      showToast(state.lang === 'en'
-        ? 'Spectra Web stays open — ready to download SpectraSetup.exe!'
-        : 'Веб-версия Spectra остаётся открытой — можно скачать SpectraSetup.exe!');
-    });
-
-    // Render initial state
-    wireDownloadLinks();
     renderChangelog();
     applyLanguage(state.lang);
     applyTheme(state.theme, true);
-
-    const initialHash = window.location.hash.replace('#', '').trim();
-    if (initialHash) navigate(initialHash, false);
-
-    // Dismiss boot splash smoothly
-    const splash = $('#bootSplash');
-    const hideSplash = () => splash.classList.add('hidden');
-    splash.addEventListener('click', hideSplash);
-    const delay = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 60 : 620;
-    setTimeout(hideSplash, delay);
+    setupScrollEffects();
   }
 
   document.addEventListener('DOMContentLoaded', init);

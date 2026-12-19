@@ -1,21 +1,24 @@
 /* SpectraWeb — Live Theme Presets matching Spectra Launcher */
 
-/* 1. Spectra Light (Square crisp light) */
+/* 1. Spectra Light */
 body[data-theme="light"] {
   --theme-bg: #edf3fa;
-  --theme-panel: #ffffffea;
+  --theme-bg-alt: #e4edf8;
+  --theme-panel: #fffffff0;
+  --theme-panel-solid: #ffffff;
   --theme-text: #15243b;
-  --theme-muted: #536882;
+  --theme-muted: #526882;
   --theme-accent: #286ac8;
   --theme-accent-strong: #1c58ad;
   --theme-accent-text: #ffffff;
   --theme-mint: #1d8a5c;
   --theme-radius: 0px;
-  --surface-edge: #15243b24;
+  --surface-edge: rgba(21, 36, 59, 0.14);
+  --surface-edge-strong: rgba(21, 36, 59, 0.25);
   --surface-lit: #ffffff;
   color-scheme: light;
   background:
-    radial-gradient(ellipse at 18% 0%, #c6ddf780, transparent 55%),
+    radial-gradient(ellipse 80% 45% at 50% -10%, rgba(124, 176, 240, 0.35), transparent 65%),
     var(--theme-bg);
 }
 
@@ -23,24 +26,22 @@ body[data-theme="light"] h1 {
   text-shadow: none;
 }
 
-body[data-theme="light"] .hero {
+body[data-theme="light"] .hero-backdrop {
   background:
-    linear-gradient(95deg, #fffffff2 0%, #e7f0fbdf 65%, #dceaf9cc 100%),
-    url('../assets/terrain.svg') center / cover no-repeat;
-}
-
-body[data-theme="light"] .hero-copy p {
-  color: #344a66;
+    linear-gradient(180deg, rgba(237, 243, 250, 0.65) 0%, rgba(237, 243, 250, 0.92) 72%, var(--theme-bg) 100%),
+    url('../assets/terrain.svg') center top / cover no-repeat;
 }
 
 body[data-theme="light"] .pill {
   color: var(--theme-accent);
 }
 
-/* 2. Liquid Glass (Frosted translucent rounded UI) */
+/* 2. Liquid Glass */
 body[data-theme="liquid"] {
-  --theme-bg: #121923;
-  --theme-panel: #202a38d9;
+  --theme-bg: #111822;
+  --theme-bg-alt: #16202e;
+  --theme-panel: rgba(32, 42, 56, 0.78);
+  --theme-panel-solid: #1e2938;
   --theme-text: #e8edf6;
   --theme-muted: #a2b2c7;
   --theme-accent: #70b3ff;
@@ -48,52 +49,49 @@ body[data-theme="liquid"] {
   --theme-accent-text: #0b1c30;
   --theme-mint: #6be0b0;
   --theme-radius: 14px;
-  --surface-edge: #ffffff26;
-  --surface-lit: #ffffff24;
+  --surface-edge: rgba(255, 255, 255, 0.16);
+  --surface-edge-strong: rgba(255, 255, 255, 0.28);
+  --surface-lit: rgba(255, 255, 255, 0.16);
   --ui-font: 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
   --heading-font: 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
   background:
-    radial-gradient(ellipse at 12% 8%, #293e5b99, transparent 55%),
-    radial-gradient(ellipse at 90% 88%, #38334d88, transparent 60%),
-    #121923;
+    radial-gradient(ellipse at 12% 8%, rgba(41, 62, 91, 0.6), transparent 55%),
+    radial-gradient(ellipse at 90% 88%, rgba(56, 51, 77, 0.55), transparent 60%),
+    #111822;
 }
 
 body[data-theme="liquid"]::before {
   opacity: 0;
 }
 
-body[data-theme="liquid"] :is(.glass, .panel, #titlebar, #navigation, #statusFooter, #quickDock) {
-  backdrop-filter: blur(16px) saturate(135%);
-  -webkit-backdrop-filter: blur(16px) saturate(135%);
+body[data-theme="liquid"] .glass {
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
 }
 
 body[data-theme="liquid"] :is(button, .btn) {
-  border-radius: 9px;
+  border-radius: 10px;
 }
 
 body[data-theme="liquid"] .btn-primary,
 body[data-theme="liquid"] .btn-play {
   background: #1679e8;
   color: #ffffff;
-  border-color: #ffffff28;
-  box-shadow: inset 0 1px 0 #ffffff38, 0 4px 14px #0a5eb845;
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 6px 20px rgba(10, 94, 184, 0.35);
 }
 
-body[data-theme="liquid"] h1,
-body[data-theme="liquid"] h2,
-body[data-theme="liquid"] h3 {
+body[data-theme="liquid"] :is(h1, h2, h3) {
   font-weight: 600;
   text-shadow: none;
 }
 
-body[data-theme="liquid"] .pixel-icon {
-  image-rendering: auto;
-}
-
-/* 3. Minecraft Launcher (Classic Mojang Green & Bevel) */
+/* 3. Minecraft */
 body[data-theme="minecraft"] {
   --theme-bg: #171717;
-  --theme-panel: #262626f0;
+  --theme-bg-alt: #1f1f1f;
+  --theme-panel: rgba(38, 38, 38, 0.94);
+  --theme-panel-solid: #262626;
   --theme-text: #ffffff;
   --theme-muted: #b3b3b3;
   --theme-accent: #52a535;
@@ -101,21 +99,20 @@ body[data-theme="minecraft"] {
   --theme-accent-text: #ffffff;
   --theme-mint: #6cc349;
   --theme-radius: 0px;
-  --surface-edge: #4a4a4a;
-  --surface-lit: #ffffff1f;
+  --surface-edge: #464646;
+  --surface-edge-strong: #646464;
   background: #171717;
 }
 
-body[data-theme="minecraft"] #navigation {
-  background: #222222;
-  border-bottom: 4px solid #52a535;
+body[data-theme="minecraft"] .site-header {
+  background: #202020f0;
+  border-bottom: 3px solid #52a535;
 }
 
-body[data-theme="minecraft"] .hero {
+body[data-theme="minecraft"] .hero-backdrop {
   background:
-    linear-gradient(95deg, #161616ee 0%, #1c1c1cd9 62%, #1e2a1acc 100%),
-    url('../assets/minecraft-launcher-cover.png') center / cover no-repeat;
-  border: 2px solid #484848;
+    linear-gradient(180deg, rgba(22, 22, 22, 0.55) 0%, rgba(23, 23, 23, 0.92) 74%, #171717 100%),
+    url('../assets/minecraft-launcher-cover.png') center top / cover no-repeat;
 }
 
 body[data-theme="minecraft"] .btn-primary,
@@ -126,15 +123,12 @@ body[data-theme="minecraft"] .btn-play {
   box-shadow: inset 0 -4px 0 #25551d, inset 0 2px 0 #70c752;
 }
 
-body[data-theme="minecraft"] .btn-primary:hover,
-body[data-theme="minecraft"] .btn-play:hover {
-  background: #479b2f;
-}
-
-/* 4. Steam (Desktop Client Palette) */
+/* 4. Steam */
 body[data-theme="steam"] {
   --theme-bg: #1b2028;
+  --theme-bg-alt: #212730;
   --theme-panel: #242930;
+  --theme-panel-solid: #242930;
   --theme-text: #dcdedf;
   --theme-muted: #8f98a0;
   --theme-accent: #1a9fff;
@@ -143,27 +137,20 @@ body[data-theme="steam"] {
   --theme-mint: #75b21a;
   --theme-radius: 3px;
   --surface-edge: #363d48;
-  --surface-lit: #ffffff0e;
+  --surface-edge-strong: #4a5464;
   --ui-font: Arial, 'Segoe UI', sans-serif;
   --heading-font: Arial, 'Segoe UI', sans-serif;
-  background: linear-gradient(180deg, #2b3039, #1b2028 480px);
+  background: linear-gradient(180deg, #272d36, #1b2028 520px);
 }
 
-body[data-theme="steam"]::before {
-  opacity: 0;
-}
-
-body[data-theme="steam"] :is(#titlebar, #navigation, #statusFooter) {
-  background: #171d25;
-}
-
-body[data-theme="steam"] .hero {
-  background: linear-gradient(115deg, #333e4c, #202833);
-}
-
-body[data-theme="steam"] .hero::before,
-body[data-theme="steam"] .hero::after {
+body[data-theme="steam"]::before,
+body[data-theme="steam"] .float-block {
   display: none;
+}
+
+body[data-theme="steam"] .site-header,
+body[data-theme="steam"] .site-footer {
+  background: #171d25f2;
 }
 
 body[data-theme="steam"] .btn-primary,
@@ -171,20 +158,20 @@ body[data-theme="steam"] .btn-play {
   background: linear-gradient(100deg, #75b21a, #07a956);
   color: #ffffff;
   border: 0;
-  box-shadow: 0 3px 12px #00000033;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
 }
 
-body[data-theme="steam"] h1,
-body[data-theme="steam"] h2,
-body[data-theme="steam"] h3 {
+body[data-theme="steam"] :is(h1, h2, h3) {
   font-weight: 600;
   text-shadow: none;
 }
 
-/* 5. Frutiger Aero (Luminous Sky Glass) */
+/* 5. Frutiger Aero */
 body[data-theme="aero"] {
   --theme-bg: #d9eef8;
-  --theme-panel: #f4fcffe6;
+  --theme-bg-alt: #eaf7fc;
+  --theme-panel: rgba(244, 252, 255, 0.88);
+  --theme-panel-solid: #f2fbff;
   --theme-text: #103a4f;
   --theme-muted: #35677d;
   --theme-accent: #138cb8;
@@ -192,7 +179,8 @@ body[data-theme="aero"] {
   --theme-accent-text: #ffffff;
   --theme-mint: #3fa624;
   --theme-radius: 12px;
-  --surface-edge: #ffffffd6;
+  --surface-edge: rgba(255, 255, 255, 0.85);
+  --surface-edge-strong: #ffffff;
   --surface-lit: #ffffff;
   --ui-font: 'Segoe UI Variable', 'Segoe UI', sans-serif;
   --heading-font: 'Segoe UI Variable', 'Segoe UI', sans-serif;
@@ -201,29 +189,20 @@ body[data-theme="aero"] {
 }
 
 body[data-theme="aero"]::before,
-body[data-theme="aero"] .ambient {
+body[data-theme="aero"] .ambient,
+body[data-theme="aero"] .hero-backdrop {
   display: none;
 }
 
-body[data-theme="aero"] :is(#titlebar, #navigation, #statusFooter) {
-  background: linear-gradient(#ffffffe4, #ccecf3cc);
-  border-color: #ffffffc8;
-  box-shadow: inset 0 1px #fff, 0 2px 10px #06496126;
+body[data-theme="aero"] .site-header,
+body[data-theme="aero"] .site-footer {
+  background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(204, 236, 243, 0.82));
+  border-color: rgba(255, 255, 255, 0.85);
 }
 
-body[data-theme="aero"] :is(.glass, .panel, .feature-card, .release-card, .stat-card, .theme-card, .catalog-card, .instance-card) {
-  background: linear-gradient(145deg, #fffffff2, #d9f5f3de);
-  border: 1px solid #ffffffe0;
-  box-shadow: inset 0 1px #fff, 0 6px 20px #07526d24;
-}
-
-body[data-theme="aero"] .hero {
-  background: linear-gradient(125deg, #ecfff6e8, #a9e6eecc);
-  border: 1px solid #ffffff;
-}
-
-body[data-theme="aero"] .hero-copy p {
-  color: #1c4e64;
+body[data-theme="aero"] .glass {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(217, 245, 243, 0.86));
+  box-shadow: inset 0 1px #fff, 0 8px 24px rgba(7, 82, 109, 0.16);
 }
 
 body[data-theme="aero"] .btn-primary,
@@ -231,20 +210,20 @@ body[data-theme="aero"] .btn-play {
   background: linear-gradient(#bcf873 0%, #80cf3a 47%, #49a419 50%, #70c835 100%);
   border-color: #458f25;
   color: #103507;
-  box-shadow: inset 0 1px #f2ffcd, 0 2px 8px #164d3528;
+  box-shadow: inset 0 1px #f2ffcd, 0 4px 12px rgba(22, 77, 53, 0.22);
 }
 
-body[data-theme="aero"] h1,
-body[data-theme="aero"] h2,
-body[data-theme="aero"] h3 {
+body[data-theme="aero"] :is(h1, h2, h3) {
   font-weight: 600;
   text-shadow: none;
 }
 
-/* 6. Modern (Unified Cosmic Gradient) */
+/* 6. Modern */
 body[data-theme="modern"] {
   --theme-bg: #101426;
-  --theme-panel: #0b122288;
+  --theme-bg-alt: #161d36;
+  --theme-panel: rgba(11, 18, 34, 0.58);
+  --theme-panel-solid: #151c33;
   --theme-text: #edf2ff;
   --theme-muted: #a6b4d4;
   --theme-accent: #bba9ff;
@@ -252,29 +231,19 @@ body[data-theme="modern"] {
   --theme-accent-text: #141b33;
   --theme-mint: #7de6c5;
   --theme-radius: 14px;
-  --surface-edge: #ffffff24;
-  --surface-lit: #ffffff20;
+  --surface-edge: rgba(255, 255, 255, 0.15);
+  --surface-edge-strong: rgba(255, 255, 255, 0.26);
   --ui-font: 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
   --heading-font: 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
   background: linear-gradient(135deg, #183950, #40316b 52%, #142634) fixed;
 }
 
-body[data-theme="modern"]::before {
-  opacity: 0.35;
-}
-
-body[data-theme="modern"] :is(.glass, .panel, #titlebar, #navigation, #statusFooter) {
+body[data-theme="modern"] .glass {
   backdrop-filter: blur(18px) saturate(140%);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
 }
 
-body[data-theme="modern"] .hero {
-  background: linear-gradient(125deg, #ffffff12, #09111966);
-}
-
-body[data-theme="modern"] h1,
-body[data-theme="modern"] h2,
-body[data-theme="modern"] h3 {
+body[data-theme="modern"] :is(h1, h2, h3) {
   font-weight: 600;
   text-shadow: none;
 }
