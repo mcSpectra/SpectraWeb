@@ -3,266 +3,325 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Spectra — современный лаунчер Minecraft Java и Bedrock Edition для Windows с интерфейсом Liquid Glass, каталогами Modrinth и CurseForge, друзьями и живыми темами.">
-  <meta name="theme-color" content="#080d16">
+  <meta name="description" content="Spectra 0.30.0 — лаунчер Minecraft Java и Bedrock Edition для Windows. Изолированные сборки, каталоги Modrinth и CurseForge, друзья и Party-туннели.">
+  <meta name="theme-color" content="#070b14">
   <title>Spectra — Minecraft Launcher для Windows</title>
   <link rel="icon" href="assets/spectra.ico" sizes="any">
   <link rel="icon" type="image/png" href="assets/spectra-logo.png">
   <link rel="stylesheet" href="styles/spectra.css">
-  <link rel="stylesheet" href="styles/themes.css">
 </head>
-<body data-theme="dark">
-  <div class="ambient a" aria-hidden="true"></div>
-  <div class="ambient b" aria-hidden="true"></div>
-
-  <!-- Sticky Website Navbar -->
+<body>
+  <!-- Clean Standard Website Navbar -->
   <header class="site-header">
     <div class="container header-inner">
       <a class="wordmark" href="#home">
-        <span class="prism"><span class="spectra-logo" aria-hidden="true"></span></span>
+        <img class="brand-logo-img" src="assets/spectra-logo.png" alt="Spectra Logo">
         <span>SPECTRA</span>
       </a>
 
       <nav class="site-nav" id="siteNav" aria-label="Навигация">
         <a class="nav-link active" href="#home" data-i18n="nav_home">Главная</a>
+        <a class="nav-link" href="#preview" data-i18n="nav_preview">Интерфейс</a>
         <a class="nav-link" href="#features" data-i18n="nav_features">Возможности</a>
-        <a class="nav-link" href="#themes" data-i18n="nav_themes">Темы</a>
-        <a class="nav-link" href="#changelog" data-i18n="nav_changelog">Изменения</a>
+        <a class="nav-link" href="#versions" data-i18n="nav_versions">Список версий</a>
         <a class="nav-link" href="#download" data-i18n="nav_download">Скачать</a>
       </nav>
 
       <div class="header-actions">
-        <button id="themeToggleBtn" class="header-ctrl" type="button" aria-expanded="false" aria-controls="themePopover" title="Сменить тему">
-          <span class="pixel-icon" style="--icon-mask:url('../assets/icons/sun.svg')" aria-hidden="true"></span>
-          <span id="activeThemeLabel">Спектра</span>
-        </button>
-
-        <button id="langToggleBtn" class="header-ctrl" type="button" title="Переключить язык / Switch language">
-          <img id="langFlag" class="flag" src="assets/flags/ru.svg" alt="">
+        <button id="langToggleBtn" class="lang-btn" type="button" title="Переключить язык / Switch language">
+          <img id="langFlag" src="assets/flags/ru.svg" alt="">
           <span id="langCode">RU</span>
         </button>
 
         <a class="btn btn-primary btn-sm header-cta js-download-exe" href="downloads/SpectraSetup.exe" download="SpectraSetup.exe">
-          <span class="pixel-icon" style="--icon-mask:url('../assets/icons/down.svg')" aria-hidden="true"></span>
+          <span class="px-icon" style="--icon:url('../assets/pixel-icons/download.svg')" aria-hidden="true"></span>
           <span data-i18n="nav_cta">Скачать</span>
         </a>
 
         <button id="mobileMenuBtn" class="mobile-menu-btn" type="button" aria-label="Меню" aria-expanded="false">
-          <span class="pixel-icon" style="--icon-mask:url('../assets/icons/cube.svg')" aria-hidden="true"></span>
+          <span class="px-icon" style="--icon:url('../assets/pixel-icons/menu.svg')" aria-hidden="true"></span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Quick Theme Switcher Popover -->
-  <aside id="themePopover" class="glass" hidden>
-    <div class="eyebrow"><span class="dot"></span><span data-i18n="theme_pop_title">ТЕМА ИНТЕРФЕЙСА</span></div>
-    <div class="theme-pop-list" id="themePopList"></div>
-  </aside>
-
   <main>
-    <!-- ===================== HERO + LAUNCHER SHOWCASE ===================== -->
+    <!-- ===================== HERO + EXACT 0.30.0 PREVIEW ===================== -->
     <section id="home" class="hero-section">
-      <div class="hero-backdrop" aria-hidden="true"></div>
-      <div class="float-block b1" aria-hidden="true"></div>
-      <div class="float-block b2" aria-hidden="true"></div>
-      <div class="float-block b3" aria-hidden="true"></div>
-
       <div class="container">
-        <div class="hero-center reveal is-visible">
-          <div class="eyebrow"><span class="dot"></span><span data-i18n="hero_eyebrow">MINECRAFT LAUNCHER · WINDOWS 10 / 11 X64</span></div>
-          <h1 data-i18n="hero_title">Твоя коллекция Minecraft в одном стильном окне</h1>
-          <p class="hero-lead" data-i18n="hero_desc">
-            Spectra объединяет Java и Bedrock Edition, изолированные сборки, каталоги Modrinth и CurseForge,
-            3D-скины, друзей с E2E Party-туннелями и 7 живых тем оформления.
-          </p>
-
-          <div class="hero-cta-row">
-            <a class="btn btn-primary js-download-exe" href="downloads/SpectraSetup.exe" download="SpectraSetup.exe">
-              <span class="pixel-icon" style="--icon-mask:url('../assets/icons/down.svg')" aria-hidden="true"></span>
-              <span data-i18n="hero_download">Скачать SpectraSetup.exe</span>
-            </a>
-            <a class="btn" href="https://github.com/MineShprot1/Spectra" target="_blank" rel="noopener noreferrer">
-              <span class="pixel-icon" style="--icon-mask:url('../assets/icons/discover.svg')" aria-hidden="true"></span>
-              <span>GitHub</span>
-            </a>
-            <a class="btn" href="#themes">
-              <span class="pixel-icon" style="--icon-mask:url('../assets/icons/sun.svg')" aria-hidden="true"></span>
-              <span data-i18n="hero_try_themes">Примерить темы</span>
-            </a>
+        <div class="hero-top reveal is-visible">
+          <div class="hero-copy">
+            <div class="hero-brand-badge">
+              <img src="assets/spectra-logo.png" alt="">
+              <span>SPECTRA 0.30.0 · WINDOWS X64</span>
+            </div>
+            <h1 data-i18n="hero_title">Лаунчер Minecraft нового поколения</h1>
+            <p class="hero-lead" data-i18n="hero_desc">
+              Java Edition и Bedrock Edition, изолированные сборки, каталоги Modrinth и CurseForge,
+              3D-скины, друзья с E2E-чатами и Party-туннели — в быстром и лаконичном интерфейсе для Windows.
+            </p>
+            <div class="hero-cta-row">
+              <a class="btn btn-primary js-download-exe" href="downloads/SpectraSetup.exe" download="SpectraSetup.exe">
+                <span class="px-icon" style="--icon:url('../assets/pixel-icons/download.svg')" aria-hidden="true"></span>
+                <span data-i18n="hero_download">Скачать SpectraSetup.exe</span>
+              </a>
+              <a class="btn" href="#versions">
+                <span class="px-icon" style="--icon:url('../assets/pixel-icons/clock.svg')" aria-hidden="true"></span>
+                <span data-i18n="hero_versions">Список версий</span>
+              </a>
+              <a class="btn" href="https://github.com/MineShprot1/Spectra" target="_blank" rel="noopener noreferrer">
+                <span class="px-icon" style="--icon:url('../assets/pixel-icons/external-link.svg')" aria-hidden="true"></span>
+                <span>GitHub</span>
+              </a>
+            </div>
           </div>
 
-          <div class="hero-pills">
-            <span class="pill mint">v0.28.2 · Stable</span>
-            <span class="pill">226.4 МБ · Self-contained</span>
-            <span class="pill">.NET 8 встроен</span>
-            <span class="pill">Open Source</span>
+          <div class="hero-info-card">
+            <div class="hero-info-head">
+              <img src="assets/spectra-logo.png" alt="Spectra">
+              <div>
+                <h3 style="font-family:var(--font-head);font-size:16px">SpectraSetup.exe</h3>
+                <p style="font-size:12.5px" data-i18n="card_sub">Автономный установщик Windows x64</p>
+              </div>
+            </div>
+            <div class="spec-grid">
+              <div class="spec-item">
+                <small data-i18n="spec_latest">Актуальная ветка</small>
+                <strong>0.30.0</strong>
+              </div>
+              <div class="spec-item">
+                <small data-i18n="spec_installer">Установщик</small>
+                <strong>v0.28.2 (226.4 МБ)</strong>
+              </div>
+              <div class="spec-item">
+                <small data-i18n="spec_editions">Издания</small>
+                <strong>Java &amp; Bedrock</strong>
+              </div>
+              <div class="spec-item">
+                <small>.NET Runtime</small>
+                <strong data-i18n="spec_included">Встроен (.NET 8)</strong>
+              </div>
+            </div>
+            <a class="btn btn-sm" href="#download" style="width:100%">
+              <span class="px-icon" style="--icon:url('../assets/pixel-icons/shield.svg')" aria-hidden="true"></span>
+              <span data-i18n="spec_sha">SHA-256 и инструкция установки</span>
+            </a>
           </div>
         </div>
 
-        <!-- Interactive Launcher Showcase -->
-        <div class="showcase-wrap reveal is-visible">
-          <div class="glass launcher-mockup">
-            <div class="mock-titlebar">
-              <span class="prism"><span class="spectra-logo" aria-hidden="true"></span></span>
-              <span class="mock-title">SPECTRA</span>
-              <span style="color:var(--theme-muted);margin-left:4px">· Interactive Preview</span>
-              <div class="mock-win-btns" aria-hidden="true"><span></span><span></span><span></span></div>
+        <!-- EXACT SPECTRA 0.30.0 INTERACTIVE LAUNCHER PREVIEW -->
+        <div id="preview" class="reveal is-visible">
+          <div class="preview-heading">
+            <div>
+              <div class="eyebrow"><span class="sq"></span><span data-i18n="preview_eyebrow">ИНТЕРАКТИВНОЕ МЕНЮ · SPECTRA 0.30.0</span></div>
+              <h2 style="margin-top:6px" data-i18n="preview_title">Попробуй лаунчер прямо на сайте</h2>
             </div>
-
-            <div class="mock-nav" role="tablist">
-              <button class="mock-tab active" type="button" data-mock="instances" role="tab" aria-selected="true" data-i18n="mock_tab_instances">СБОРКИ</button>
-              <button class="mock-tab" type="button" data-mock="versions" role="tab" aria-selected="false" data-i18n="mock_tab_versions">ВЕРСИИ</button>
-              <button class="mock-tab" type="button" data-mock="discover" role="tab" aria-selected="false" data-i18n="mock_tab_discover">ОБЗОР</button>
-              <button class="mock-tab" type="button" data-mock="profile" role="tab" aria-selected="false" data-i18n="mock_tab_profile">ПРОФИЛЬ</button>
-            </div>
-
-            <div class="mock-body">
-              <div class="mock-pane active" id="mock-instances">
-                <div class="instance-list">
-                  <div class="instance-card">
-                    <div class="instance-icon">
-                      <span class="pixel-icon" style="--icon-mask:url('../assets/icons/cube.svg')" aria-hidden="true"></span>
-                    </div>
-                    <div class="instance-meta">
-                      <h3>Spectra Optimized 1.21.4</h3>
-                      <p>Fabric 0.16.10 · Sodium, Iris, Lithium · 48 модов</p>
-                    </div>
-                    <div class="card-actions">
-                      <span class="pill mint">Java 21</span>
-                      <button class="btn btn-play btn-sm js-demo-launch" type="button" data-pack="Spectra Optimized 1.21.4">
-                        <span class="pixel-icon" style="--icon-mask:url('../assets/icons/play.svg')" aria-hidden="true"></span>
-                        <span data-i18n="mock_play">Играть</span>
-                      </button>
-                    </div>
-                  </div>
-
-                  <div class="instance-card">
-                    <div class="instance-icon">
-                      <span class="pixel-icon" style="--icon-mask:url('../assets/icons/mods.svg')" aria-hidden="true"></span>
-                    </div>
-                    <div class="instance-meta">
-                      <h3>Create: Astral Horizons</h3>
-                      <p>NeoForge 21.1 · 132 мода · Изолированный мир и шейдеры</p>
-                    </div>
-                    <div class="card-actions">
-                      <span class="pill">NeoForge</span>
-                      <button class="btn btn-play btn-sm js-demo-launch" type="button" data-pack="Create: Astral Horizons">
-                        <span class="pixel-icon" style="--icon-mask:url('../assets/icons/play.svg')" aria-hidden="true"></span>
-                        <span data-i18n="mock_play">Играть</span>
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="mock-pane" id="mock-versions">
-                <div class="instance-list">
-                  <div class="instance-card">
-                    <div class="instance-icon"><span class="pixel-icon" style="--icon-mask:url('../assets/icons/edition-java.svg')" aria-hidden="true"></span></div>
-                    <div class="instance-meta">
-                      <h3>Minecraft 1.21.4</h3>
-                      <p>Release · Официальный манифест Mojang · Быстрый запуск Vanilla</p>
-                    </div>
-                    <div class="card-actions">
-                      <span class="pill mint">Latest Release</span>
-                      <button class="btn btn-play btn-sm js-demo-launch" type="button" data-pack="Minecraft 1.21.4">
-                        <span class="pixel-icon" style="--icon-mask:url('../assets/icons/play.svg')" aria-hidden="true"></span>
-                        <span data-i18n="mock_play">Играть</span>
-                      </button>
-                    </div>
-                  </div>
-                  <div class="instance-card">
-                    <div class="instance-icon"><span class="pixel-icon" style="--icon-mask:url('../assets/icons/edition-bedrock.svg')" aria-hidden="true"></span></div>
-                    <div class="instance-meta">
-                      <h3>Minecraft Bedrock Edition</h3>
-                      <p>Windows 10/11 · Каталог версий и безопасная распаковка пакетов</p>
-                    </div>
-                    <div class="card-actions">
-                      <span class="pill">Bedrock</span>
-                      <button class="btn btn-sm js-demo-launch" type="button" data-pack="Minecraft Bedrock">
-                        <span class="pixel-icon" style="--icon-mask:url('../assets/icons/play.svg')" aria-hidden="true"></span>
-                        <span data-i18n="mock_play">Играть</span>
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="mock-pane" id="mock-discover">
-                <div class="catalog-grid">
-                  <div class="catalog-card">
-                    <div class="catalog-top">
-                      <div class="catalog-icon"><span class="pixel-icon" style="--icon-mask:url('../assets/icons/pack.svg')" aria-hidden="true"></span></div>
-                      <div>
-                        <h3>Fabulously Optimized</h3>
-                        <span class="source-badge">MODRINTH</span>
-                      </div>
-                    </div>
-                    <p style="font-size:12px">Максимальный FPS и полная совместимость с ресурс-паками и шейдерами.</p>
-                  </div>
-                  <div class="catalog-card">
-                    <div class="catalog-top">
-                      <div class="catalog-icon"><span class="pixel-icon" style="--icon-mask:url('../assets/icons/mods.svg')" aria-hidden="true"></span></div>
-                      <div>
-                        <h3>Prominence II RPG</h3>
-                        <span class="source-badge cf">CURSEFORGE</span>
-                      </div>
-                    </div>
-                    <p style="font-size:12px">Масштабный RPG модпак с квестами, боссами и уникальными биомами.</p>
-                  </div>
-                  <div class="catalog-card">
-                    <div class="catalog-top">
-                      <div class="catalog-icon"><span class="pixel-icon" style="--icon-mask:url('../assets/icons/sun.svg')" aria-hidden="true"></span></div>
-                      <div>
-                        <h3>Complementary Unbound</h3>
-                        <span class="source-badge">SHADERS</span>
-                      </div>
-                    </div>
-                    <p style="font-size:12px">Кинематографическое освещение, объёмные облака и отражения воды.</p>
-                  </div>
-                </div>
-              </div>
-
-              <div class="mock-pane" id="mock-profile">
-                <div class="instance-card">
-                  <div class="instance-icon"><span class="pixel-icon" style="--icon-mask:url('../assets/icons/profile.svg')" aria-hidden="true"></span></div>
-                  <div class="instance-meta">
-                    <h3>Microsoft Account · 3D Skin Studio</h3>
-                    <p>Вращаемая 3D-модель скина 64×64, локальная коллекция PNG, смена плащей, история ников Crafty.gg и защита сессий Windows DPAPI.</p>
-                  </div>
-                  <div class="card-actions">
-                    <span class="pill mint">DPAPI Protected</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="mock-footer">
-              <div class="mock-progress-track"><div id="mockProgressBar"></div></div>
-              <i class="status-dot" aria-hidden="true"></i>
-              <span id="mockStatusText">Готов к приключениям</span>
-              <span style="margin-left:auto">SPECTRA 0.28.2</span>
-            </div>
+            <span class="pill" data-i18n="preview_hint">Переключай вкладки, фильтры версий и категории каталога</span>
           </div>
 
-          <!-- Key Highlights Strip -->
-          <div class="stats-bar">
-            <div class="glass stat-item reveal">
-              <span class="stat-num">Java + Bedrock</span>
-              <small data-i18n="stat_1">Оба издания Minecraft в единой библиотеке</small>
+          <div class="spectra-window">
+            <!-- 0.30.0 Titlebar -->
+            <div class="sp-titlebar">
+              <div class="sp-brand">
+                <img src="assets/spectra-logo.png" alt="Spectra">
+                <span>SPECTRA</span>
+              </div>
+              <span class="sp-spacer"></span>
+              <button class="sp-tb-btn" type="button" id="mockBellBtn" title="Уведомления">
+                <span class="px-icon" style="--icon:url('../assets/pixel-icons/bell.svg')" aria-hidden="true"></span>
+                <span class="sp-notif-badge">29</span>
+              </button>
+              <button class="sp-tb-btn" type="button" id="mockFriendsBtn" title="Друзья">
+                <span class="px-icon" style="--icon:url('../assets/icons/friends.svg')" aria-hidden="true"></span>
+              </button>
+              <div class="sp-account">
+                <span class="sp-avatar"><img src="assets/icons/default-face.svg" alt=""></span>
+                <span>zindecholodecc</span>
+                <span class="px-icon" style="--icon:url('../assets/icons/chevron.svg');width:11px;height:11px" aria-hidden="true"></span>
+              </div>
+              <div class="sp-win-controls" aria-hidden="true">
+                <span>—</span><span>□</span><span>×</span>
+              </div>
             </div>
-            <div class="glass stat-item reveal">
-              <span class="stat-num">4 Загрузчика</span>
-              <small data-i18n="stat_2">Fabric, Quilt, Forge и NeoForge с автоустановкой</small>
+
+            <!-- 0.30.0 Top Navigation -->
+            <div class="sp-nav" role="tablist">
+              <button class="mock-nav-btn active" type="button" data-sp-tab="versions" role="tab" aria-selected="true">ВЕРСИИ</button>
+              <button class="mock-nav-btn" type="button" data-sp-tab="instances" role="tab" aria-selected="false">СБОРКИ</button>
+              <button class="mock-nav-btn" type="button" data-sp-tab="discover" role="tab" aria-selected="false">ОБЗОР</button>
+              <button class="mock-nav-btn" type="button" data-sp-tab="profile" role="tab" aria-selected="false">ПРОФИЛЬ</button>
+              <div class="sp-nav-right">
+                <button class="sp-nav-icon-btn" type="button" id="mockSettingsBtn" title="Настройки">
+                  <span class="px-icon" style="--icon:url('../assets/icons/settings.svg')" aria-hidden="true"></span>
+                </button>
+                <button class="sp-nav-icon-btn" type="button" id="mockStudioBtn" title="Редактор оформления">
+                  <span class="px-icon" style="--icon:url('../assets/icons/edit.svg')" aria-hidden="true"></span>
+                </button>
+              </div>
             </div>
-            <div class="glass stat-item reveal">
-              <span class="stat-num">7+ Тем</span>
-              <small data-i18n="stat_3">Spectra, Liquid Glass, Steam, Aero, Minecraft + CSS</small>
+
+            <!-- 0.30.0 Main Content -->
+            <div class="sp-main">
+              <!-- TAB 1: ВЕРСИИ (Exact match to Screenshot 2) -->
+              <div class="sp-pane active" id="sp-pane-versions">
+                <div class="sp-edition-switch">
+                  <button class="sp-edition-btn active" type="button" data-ver-edition="java">Java Edition</button>
+                  <button class="sp-edition-btn" type="button" data-ver-edition="bedrock">Bedrock Edition</button>
+                </div>
+
+                <div class="sp-toolbar">
+                  <select id="mockVerSort" class="sp-select" aria-label="Сортировка">
+                    <option value="newest">Сначала новые</option>
+                    <option value="oldest">Сначала старые</option>
+                  </select>
+                  <label class="sp-check-label"><input type="checkbox" id="mockChkSnap"> Снапшоты</label>
+                  <label class="sp-check-label"><input type="checkbox" id="mockChkBeta" checked> Бета</label>
+                  <label class="sp-check-label"><input type="checkbox" id="mockChkAlpha"> Альфа</label>
+                  <input id="mockVerSearch" class="sp-search" type="search" placeholder="Поиск версии...">
+                </div>
+
+                <details class="sp-group" open>
+                  <summary id="mockInstalledSummary">Установленные версии (2)</summary>
+                  <div class="sp-ver-list" id="mockInstalledList"></div>
+                </details>
+
+                <details class="sp-group">
+                  <summary id="mockCatalogSummary">Каталог Java (6)</summary>
+                  <div class="sp-ver-list" id="mockCatalogList"></div>
+                </details>
+              </div>
+
+              <!-- TAB 2: СБОРКИ -->
+              <div class="sp-pane" id="sp-pane-instances">
+                <div class="sp-discover-head" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+                  <div>
+                    <div class="eyebrow">ТВОЯ БИБЛИОТЕКА</div>
+                    <h2>СБОРКИ</h2>
+                  </div>
+                  <button class="btn btn-primary btn-sm" type="button" id="mockCreatePackBtn">+ СОЗДАТЬ СБОРКУ</button>
+                </div>
+
+                <div class="sp-ver-list">
+                  <div class="sp-ver-row">
+                    <div class="sp-ver-art modern-art">1.21.4</div>
+                    <div class="sp-ver-meta">
+                      <strong>SPECTRA OPTIMIZED</strong>
+                      <small>Fabric 0.16.10 · Sodium, Iris, Lithium · 48 модов</small>
+                    </div>
+                    <span class="sp-ver-type">FABRIC</span>
+                    <button class="sp-play-btn js-sp-launch" type="button" data-launch="Spectra Optimized 1.21.4">▶ ИГРАТЬ</button>
+                  </div>
+                  <div class="sp-ver-row">
+                    <div class="sp-ver-art">1.21.1</div>
+                    <div class="sp-ver-meta">
+                      <strong>CREATE: ASTRAL HORIZONS</strong>
+                      <small>NeoForge 21.1 · 132 мода · Изолированные миры</small>
+                    </div>
+                    <span class="sp-ver-type">NEOFORGE</span>
+                    <button class="sp-play-btn js-sp-launch" type="button" data-launch="Create: Astral Horizons">▶ ИГРАТЬ</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- TAB 3: ОБЗОР (Exact match to Screenshot 1) -->
+              <div class="sp-pane" id="sp-pane-discover">
+                <div class="sp-discover-head">
+                  <div class="eyebrow">ТВОЁ СЛЕДУЮЩЕЕ ПРИКЛЮЧЕНИЕ</div>
+                  <h2>ОБЗОР</h2>
+                </div>
+
+                <div class="sp-discover-bar">
+                  <div class="sp-edition-switch" style="margin:0">
+                    <button class="sp-edition-btn active" type="button" data-disc-edition="java">Java Edition</button>
+                    <button class="sp-edition-btn" type="button" data-disc-edition="bedrock">Bedrock Edition</button>
+                  </div>
+                  <span class="px-icon" style="--icon:url('../assets/pixel-icons/search.svg');color:#9bb2cc" aria-hidden="true"></span>
+                  <input id="mockDiscoverSearch" class="sp-search" type="search" placeholder="Поиск по каталогам...">
+                  <button class="sp-play-btn" type="button" id="mockDiscoverFindBtn" style="height:38px">Найти</button>
+                </div>
+
+                <div class="sp-discover-grid">
+                  <div class="sp-cat-sidebar">
+                    <div class="sp-cat-title">КАТАЛОГ</div>
+                    <button class="sp-cat-btn active" type="button" data-cat="modpacks">
+                      <span class="px-icon" style="--icon:url('../assets/icons/cube.svg')" aria-hidden="true"></span>
+                      <span>Модпаки</span>
+                    </button>
+                    <button class="sp-cat-btn" type="button" data-cat="mods">
+                      <span class="px-icon" style="--icon:url('../assets/icons/mods.svg')" aria-hidden="true"></span>
+                      <span>Моды</span>
+                    </button>
+                    <button class="sp-cat-btn" type="button" data-cat="shaders">
+                      <span class="px-icon" style="--icon:url('../assets/icons/sun.svg')" aria-hidden="true"></span>
+                      <span>Шейдеры</span>
+                    </button>
+                    <button class="sp-cat-btn" type="button" data-cat="resourcepacks">
+                      <span class="px-icon" style="--icon:url('../assets/icons/pack.svg')" aria-hidden="true"></span>
+                      <span>Ресурс паки</span>
+                    </button>
+                  </div>
+
+                  <div class="sp-spotlight" id="mockSpotlight">
+                    <div class="sp-spotlight-art">
+                      <span class="sp-spot-badge">В ЦЕНТРЕ ВНИМАНИЯ</span>
+                      <div class="sp-spot-icon">
+                        <span class="px-icon" id="spotIcon" style="--icon:url('../assets/icons/cube.svg');width:28px;height:28px" aria-hidden="true"></span>
+                      </div>
+                    </div>
+                    <div class="sp-spotlight-info">
+                      <div class="eyebrow" id="spotCategory">МОДПАКИ</div>
+                      <h3 id="spotTitle">RLCRAFT</h3>
+                      <p id="spotDesc">A modpack specially designed to bring an incredibly hardcore and semi-realism challenge revolving around survival, RPG elements, and adventure-like exploration.</p>
+                      <div class="sp-spot-meta">
+                        <span id="spotDownloads">↓ 31 млн</span>
+                        <span id="spotSource">CURSEFORGE</span>
+                      </div>
+                      <button class="btn btn-primary btn-sm" type="button" id="spotInstallBtn" style="width:100%">Установить</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- TAB 4: ПРОФИЛЬ -->
+              <div class="sp-pane" id="sp-pane-profile">
+                <div class="sp-discover-head">
+                  <div class="eyebrow">АККАУНТ MICROSOFT</div>
+                  <h2>ПРОФИЛЬ</h2>
+                </div>
+                <div class="sp-ver-row" style="padding:20px">
+                  <div class="sp-avatar" style="width:64px;height:64px;border:1px solid #354c6b">
+                    <img src="assets/icons/default-face.svg" alt="" style="width:44px;height:44px">
+                  </div>
+                  <div class="sp-ver-meta">
+                    <strong style="font-size:18px">zindecholodecc</strong>
+                    <small>Лицензия Microsoft · 3D-превью скина 64×64 · Управление плащами · История Crafty.gg</small>
+                  </div>
+                  <span class="pill mint">DPAPI PROTECTED</span>
+                </div>
+              </div>
+
+              <!-- Floating Quick Launch (Exact bottom-left from Screenshot 2) -->
+              <div class="sp-quick-launch" id="spQuickLaunch">
+                <div class="sp-quick-head">
+                  <span>БЫСТРЫЙ ЗАПУСК</span>
+                  <button type="button" id="spQuickToggle" aria-expanded="false">+</button>
+                </div>
+                <div class="sp-quick-body" id="spQuickBody" hidden>
+                  <p style="font-size:11px;margin:8px 0;color:#c2d4e8">Minecraft 26.3 · Release</p>
+                  <button class="btn btn-primary btn-sm js-sp-launch" type="button" data-launch="Minecraft 26.3" style="width:100%">▶ ИГРАТЬ</button>
+                </div>
+              </div>
             </div>
-            <div class="glass stat-item reveal">
-              <span class="stat-num">19 Языков</span>
-              <small data-i18n="stat_4">Полная локализация и собственный пиксельный шрифт</small>
+
+            <!-- 0.30.0 Bottom Status Bar -->
+            <div class="sp-footer">
+              <div class="sp-progress-bar" id="spProgressBar"></div>
+              <span><i class="sp-status-dot"></i><span id="spStatusText">Готов к приключениям</span></span>
+              <button class="sp-update-chip" type="button" id="spUpdateBtn">Обновить до 0.2.0-test.8</button>
+              <div class="sp-footer-right">
+                <strong>SPECTRA 0.30.0</strong>
+                <span>Переход в тестовую версию</span>
+              </div>
             </div>
           </div>
         </div>
@@ -274,114 +333,78 @@
       <div class="container">
         <div class="section-head reveal">
           <div class="section-head-copy">
-            <div class="eyebrow"><span class="dot"></span><span data-i18n="feat_eyebrow">ВОЗМОЖНОСТИ</span></div>
-            <h2 data-i18n="feat_title">Всё, что нужно для комфортной игры</h2>
+            <div class="eyebrow"><span class="sq"></span><span data-i18n="feat_eyebrow">ВОЗМОЖНОСТИ</span></div>
+            <h2 data-i18n="feat_title">Всё необходимое для игры в Minecraft</h2>
           </div>
-
-          <div class="filter-bar" id="featureFilters">
-            <button class="filter-chip active" type="button" data-filter="all" data-i18n="f_all">Все</button>
-            <button class="filter-chip" type="button" data-filter="play" data-i18n="f_play">Сборки</button>
-            <button class="filter-chip" type="button" data-filter="catalog" data-i18n="f_catalog">Каталоги</button>
-            <button class="filter-chip" type="button" data-filter="social" data-i18n="f_social">Социальное</button>
-            <button class="filter-chip" type="button" data-filter="ui" data-i18n="f_ui">Оформление</button>
-          </div>
+          <span class="pill">C# / .NET 8 · WPF + WebView2</span>
         </div>
 
-        <div class="features-grid" id="featuresGrid">
-          <article class="glass feature-card reveal" data-cat="play">
-            <div class="feature-icon"><span class="pixel-icon" style="--icon-mask:url('../assets/icons/edition-java.svg')" aria-hidden="true"></span></div>
+        <div class="features-grid">
+          <article class="card feature-card reveal">
+            <div class="feature-icon"><span class="px-icon" style="--icon:url('../assets/pixel-icons/zap.svg')" aria-hidden="true"></span></div>
             <h3>Java &amp; Bedrock Edition</h3>
-            <p>Полный официальный манифест Mojang (релизы, снапшоты, Beta/Alpha) и каталог версий Minecraft Bedrock Edition в одном месте.</p>
+            <p>Официальный манифест Mojang (Release, Snapshot, Beta, Alpha) и поддержка каталога Minecraft Bedrock Edition в одном лаунчере.</p>
             <div class="feature-tags"><span class="pill">Mojang API</span><span class="pill">Bedrock</span></div>
           </article>
 
-          <article class="glass feature-card reveal" data-cat="play">
-            <div class="feature-icon"><span class="pixel-icon" style="--icon-mask:url('../assets/icons/cube.svg')" aria-hidden="true"></span></div>
+          <article class="card feature-card reveal">
+            <div class="feature-icon"><span class="px-icon" style="--icon:url('../assets/pixel-icons/archive.svg')" aria-hidden="true"></span></div>
             <h3>Изолированные сборки</h3>
-            <p>Отдельная папка .minecraft для каждой сборки, общие кэши библиотек и автоматическая установка Fabric, Quilt, Forge и NeoForge.</p>
+            <p>Отдельная директория .minecraft для каждой сборки, общий кэш библиотек и автоустановка Fabric, Quilt, Forge и NeoForge.</p>
             <div class="feature-tags"><span class="pill">Fabric</span><span class="pill">NeoForge</span><span class="pill">Quilt</span></div>
           </article>
 
-          <article class="glass feature-card reveal" data-cat="catalog">
-            <div class="feature-icon"><span class="pixel-icon" style="--icon-mask:url('../assets/icons/discover.svg')" aria-hidden="true"></span></div>
+          <article class="card feature-card reveal">
+            <div class="feature-icon"><span class="px-icon" style="--icon:url('../assets/pixel-icons/search.svg')" aria-hidden="true"></span></div>
             <h3>Modrinth и CurseForge</h3>
-            <p>Поиск и установка модов, модпаков, шейдеров и ресурс-паков с автоматическими зависимостями и импортом .mrpack / ZIP.</p>
+            <p>Встроенный обзор модпаков, модов, шейдеров и ресурс-паков с автоматическими зависимостями и импортом .mrpack / ZIP.</p>
             <div class="feature-tags"><span class="pill mint">Modrinth</span><span class="pill">CurseForge</span></div>
           </article>
 
-          <article class="glass feature-card reveal" data-cat="social">
-            <div class="feature-icon"><span class="pixel-icon" style="--icon-mask:url('../assets/icons/friends.svg')" aria-hidden="true"></span></div>
+          <article class="card feature-card reveal">
+            <div class="feature-icon"><span class="px-icon" style="--icon:url('../assets/pixel-icons/users.svg')" aria-hidden="true"></span></div>
             <h3>Друзья и Party-туннели</h3>
-            <p>Статусы друзей, обмен сборками, чаты с E2E-шифрованием на libsodium и совместная игра в локальных мирах через Party-туннели.</p>
+            <p>Статусы друзей онлайн, быстрый обмен сборками, чаты с E2E-шифрованием libsodium и совместная игра через Party-туннели.</p>
             <div class="feature-tags"><span class="pill mint">E2E libsodium</span><span class="pill">Party P2P</span></div>
           </article>
 
-          <article class="glass feature-card reveal" data-cat="social">
-            <div class="feature-icon"><span class="pixel-icon" style="--icon-mask:url('../assets/icons/profile.svg')" aria-hidden="true"></span></div>
-            <h3>Профиль и 3D-скины</h3>
-            <p>Вращаемая 3D-модель скина, локальная коллекция PNG, управление плащами Minecraft Services и интеграция с Crafty.gg.</p>
-            <div class="feature-tags"><span class="pill">3D Canvas</span><span class="pill">Crafty.gg</span></div>
-          </article>
-
-          <article class="glass feature-card reveal" data-cat="ui">
-            <div class="feature-icon"><span class="pixel-icon" style="--icon-mask:url('../assets/icons/sun.svg')" aria-hidden="true"></span></div>
-            <h3>Theme Studio и свой CSS</h3>
-            <p>7 встроенных тем, редактор градиентов до 16 точек, собственные шрифты, PNG-иконки, перемещаемая навигация и пользовательский CSS.</p>
-            <div class="feature-tags"><span class="pill">Theme Studio</span><span class="pill">Custom CSS</span></div>
-          </article>
-
-          <article class="glass feature-card reveal" data-cat="play">
-            <div class="feature-icon"><span class="pixel-icon" style="--icon-mask:url('../assets/icons/settings.svg')" aria-hidden="true"></span></div>
+          <article class="card feature-card reveal">
+            <div class="feature-icon"><span class="px-icon" style="--icon:url('../assets/pixel-icons/sliders.svg')" aria-hidden="true"></span></div>
             <h3>Умная Java и выбор GPU</h3>
-            <p>Автоподбор и загрузка Eclipse Temurin / Adoptium под нужную версию Minecraft, настройка Xms/Xmx и предпочтение видеокарты Windows.</p>
+            <p>Автозагрузка Eclipse Temurin / Adoptium под версию игры, тонкая настройка памяти Xms/Xmx и выбор видеокарты Windows.</p>
             <div class="feature-tags"><span class="pill">Adoptium</span><span class="pill">GPU Control</span></div>
           </article>
 
-          <article class="glass feature-card reveal" data-cat="play">
-            <div class="feature-icon"><span class="pixel-icon" style="--icon-mask:url('../assets/icons/shots.svg')" aria-hidden="true"></span></div>
-            <h3>Миры, серверы и логи</h3>
-            <p>Чтение level.dat и servers.dat (NBT), галерея скриншотов с зумом, массовое управление модами и live-логи с чтением .gz.</p>
-            <div class="feature-tags"><span class="pill">NBT Reader</span><span class="pill">Live Logs</span></div>
-          </article>
-
-          <article class="glass feature-card reveal" data-cat="ui">
-            <div class="feature-icon"><span class="pixel-icon" style="--icon-mask:url('../assets/icons/bell.svg')" aria-hidden="true"></span></div>
-            <h3>Безопасность и трей</h3>
-            <p>Вход Microsoft через системный браузер (MSAL), шифрование сессий Windows DPAPI, стек уведомлений и тихая работа в трее.</p>
-            <div class="feature-tags"><span class="pill mint">Windows DPAPI</span><span class="pill">Tray</span></div>
+          <article class="card feature-card reveal">
+            <div class="feature-icon"><span class="px-icon" style="--icon:url('../assets/pixel-icons/lock.svg')" aria-hidden="true"></span></div>
+            <h3>Защита Windows DPAPI</h3>
+            <p>Вход Microsoft через системный браузер (MSAL), шифрование локальных сессий Windows DPAPI и чистый открытый исходный код.</p>
+            <div class="feature-tags"><span class="pill mint">Windows DPAPI</span><span class="pill">Open Source</span></div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ===================== LIVE THEMES ===================== -->
-    <section id="themes" class="section">
+    <!-- ===================== SPECTRA VERSIONS LIST ===================== -->
+    <section id="versions" class="section">
       <div class="container">
         <div class="section-head reveal">
           <div class="section-head-copy">
-            <div class="eyebrow"><span class="dot"></span><span data-i18n="themes_eyebrow">ЖИВОЙ ПРЕДПРОСМОТР</span></div>
-            <h2 data-i18n="themes_title">Настрой стиль под себя</h2>
-            <p data-i18n="themes_desc">Нажми на любую тему ниже — весь сайт и превью лаунчера мгновенно преобразятся, точно так же, как в настройках Spectra.</p>
+            <div class="eyebrow"><span class="sq"></span><span data-i18n="ver_eyebrow">ИСТОРИЯ РЕЛИЗОВ</span></div>
+            <h2 data-i18n="ver_title">Список версий Spectra</h2>
+          </div>
+
+          <div class="versions-controls">
+            <input id="releaseSearch" class="sp-search" type="search" placeholder="Поиск версии (0.30.0, Party, Bedrock)..." style="min-width:240px">
+            <select id="releaseFilter" class="sp-select" aria-label="Фильтр релизов">
+              <option value="all">Все версии</option>
+              <option value="major">Крупные обновления</option>
+              <option value="installer">С установщиком EXE</option>
+            </select>
           </div>
         </div>
 
-        <div class="theme-grid" id="themeGrid"></div>
-      </div>
-    </section>
-
-    <!-- ===================== CHANGELOG ===================== -->
-    <section id="changelog" class="section">
-      <div class="container">
-        <div class="section-head reveal">
-          <div class="section-head-copy">
-            <div class="eyebrow"><span class="dot"></span><span data-i18n="log_eyebrow">ИСТОРИЯ ОБНОВЛЕНИЙ</span></div>
-            <h2 data-i18n="log_title">Что нового в Spectra</h2>
-          </div>
-
-          <input id="changelogSearch" class="changelog-search" type="search" placeholder="Поиск по версиям (Bedrock, Party, DPAPI)…" aria-label="Поиск по изменениям">
-        </div>
-
-        <div class="changelog-grid" id="changelogList"></div>
+        <div class="versions-table-wrap" id="versionsList"></div>
       </div>
     </section>
 
@@ -390,33 +413,31 @@
       <div class="container">
         <div class="section-head reveal">
           <div class="section-head-copy">
-            <div class="eyebrow"><span class="dot"></span><span data-i18n="dl_eyebrow">УСТАНОВКА НА WINDOWS</span></div>
+            <div class="eyebrow"><span class="sq"></span><span data-i18n="dl_eyebrow">УСТАНОВКА НА WINDOWS</span></div>
             <h2 data-i18n="dl_title">Скачать Spectra Launcher</h2>
           </div>
-          <span class="pill mint">SpectraSetup.exe · v0.28.2</span>
+          <span class="pill accent">SpectraSetup.exe · v0.28.2</span>
         </div>
 
         <div class="download-grid">
-          <div class="glass download-card reveal">
-            <div class="dl-brand-row">
-              <div class="dl-logo-tile">
-                <span class="spectra-logo" aria-hidden="true"></span>
-              </div>
+          <div class="card download-card reveal">
+            <div style="display:flex;align-items:center;gap:16px">
+              <img src="assets/spectra-logo.png" alt="Spectra" style="width:52px;height:52px;padding:6px;background:var(--bg-elevated);border:1px solid var(--border)">
               <div>
-                <h3 style="font-size:20px;margin-bottom:4px">Spectra Setup 0.28.2</h3>
+                <h3 style="font-family:var(--font-head);font-size:20px;margin-bottom:4px">Spectra Setup (Windows x64)</h3>
                 <p style="font-size:13.5px" data-i18n="dl_sub">
-                  Автономный установщик Windows x64. Содержит лаунчер и собственный .NET 8 Runtime — ставить .NET отдельно не нужно.
+                  Автономный установщик включает лаунчер и собственный .NET 8 Runtime — отдельно ставить .NET не нужно.
                 </p>
               </div>
             </div>
 
             <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
               <a class="btn btn-primary js-download-exe" href="downloads/SpectraSetup.exe" download="SpectraSetup.exe">
-                <span class="pixel-icon" style="--icon-mask:url('../assets/icons/down.svg')" aria-hidden="true"></span>
+                <span class="px-icon" style="--icon:url('../assets/pixel-icons/download.svg')" aria-hidden="true"></span>
                 <span data-i18n="dl_btn">Скачать SpectraSetup.exe (226.4 МБ)</span>
               </a>
               <a class="btn" href="https://github.com/MineShprot1/Spectra" target="_blank" rel="noopener noreferrer">
-                <span class="pixel-icon" style="--icon-mask:url('../assets/icons/discover.svg')" aria-hidden="true"></span>
+                <span class="px-icon" style="--icon:url('../assets/pixel-icons/code.svg')" aria-hidden="true"></span>
                 <span data-i18n="dl_source">Исходный код на GitHub</span>
               </a>
             </div>
@@ -425,7 +446,10 @@
               <div class="eyebrow" style="margin-bottom:8px">SHA-256 CHECKSUM</div>
               <div class="checksum-box">
                 <code id="sha256Code">CE938021D1B250E32F5F6E0E24B2449567B2D01701429595F77CF076DB50D62C</code>
-                <button id="copyHashBtn" class="btn btn-sm" type="button" data-i18n="copy_hash">Копировать</button>
+                <button id="copyHashBtn" class="btn btn-sm" type="button">
+                  <span class="px-icon" style="--icon:url('../assets/pixel-icons/copy.svg')" aria-hidden="true"></span>
+                  <span data-i18n="copy_hash">Копировать</span>
+                </button>
               </div>
             </div>
 
@@ -448,23 +472,24 @@
             </div>
           </div>
 
-          <aside class="glass req-card reveal">
-            <div class="eyebrow"><span class="dot"></span><span data-i18n="req_title">ТРЕБОВАНИЯ</span></div>
+          <aside class="card req-card reveal">
+            <div class="eyebrow"><span class="sq"></span><span data-i18n="req_title">ТРЕБОВАНИЯ</span></div>
             <table class="req-table">
               <tbody>
                 <tr><td data-i18n="req_os">Система</td><td>Windows 10 / 11 (x64)</td></tr>
                 <tr><td data-i18n="req_file">Файл</td><td>SpectraSetup.exe</td></tr>
-                <tr><td data-i18n="req_ver">Версия</td><td>0.28.2</td></tr>
+                <tr><td data-i18n="req_ver">Версия EXE</td><td>0.28.2</td></tr>
                 <tr><td data-i18n="req_size">Размер</td><td>226.4 МБ</td></tr>
                 <tr><td>.NET 8 Runtime</td><td data-i18n="req_included">Встроен</td></tr>
                 <tr><td>WebView2</td><td data-i18n="req_webview">Есть в Windows 11</td></tr>
               </tbody>
             </table>
             <p style="font-size:12.5px" data-i18n="req_note">
-              Если на Windows 10 нет Microsoft Edge WebView2 Runtime, его можно установить с официального сайта Microsoft.
+              Если на Windows 10 отсутствует Microsoft Edge WebView2 Runtime, установите его с официального сайта Microsoft.
             </p>
-            <a class="btn btn-sm" href="https://developer.microsoft.com/en-us/microsoft-edge/webview2/" target="_blank" rel="noopener noreferrer" style="width:100%" data-i18n="req_webview_link">
-              Скачать WebView2 Runtime
+            <a class="btn btn-sm" href="https://developer.microsoft.com/en-us/microsoft-edge/webview2/" target="_blank" rel="noopener noreferrer" style="width:100%">
+              <span class="px-icon" style="--icon:url('../assets/pixel-icons/external-link.svg')" aria-hidden="true"></span>
+              <span data-i18n="req_webview_link">Скачать WebView2 Runtime</span>
             </a>
           </aside>
         </div>
@@ -476,30 +501,26 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <a class="wordmark" href="#home">
-        <span class="prism"><span class="spectra-logo" aria-hidden="true"></span></span>
+        <img class="brand-logo-img" src="assets/spectra-logo.png" alt="Spectra">
         <span>SPECTRA</span>
       </a>
 
       <div class="footer-links">
+        <a href="#preview" data-i18n="nav_preview">Интерфейс</a>
         <a href="#features" data-i18n="nav_features">Возможности</a>
-        <a href="#themes" data-i18n="nav_themes">Темы</a>
-        <a href="#changelog" data-i18n="nav_changelog">Изменения</a>
+        <a href="#versions" data-i18n="nav_versions">Список версий</a>
         <a href="#download" data-i18n="nav_download">Скачать</a>
         <a href="https://github.com/MineShprot1/Spectra" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
 
-      <div class="footer-note">
+      <div class="footer-bottom">
         <span data-i18n="footer_disclaimer">Spectra — независимый open-source лаунчер. Не является официальным продуктом Mojang или Microsoft.</span>
-        <span>SPECTRA v0.28.2</span>
+        <span>SPECTRA 0.30.0</span>
       </div>
     </div>
   </footer>
 
-  <!-- Toast Notification -->
-  <div id="toast" class="glass" role="status" hidden>
-    <span class="load-spinner" id="toastSpinner" hidden aria-hidden="true"></span>
-    <span id="toastMessage"></span>
-  </div>
+  <div id="toast" role="status" hidden></div>
 
   <script src="scripts/app.js"></script>
 </body>
