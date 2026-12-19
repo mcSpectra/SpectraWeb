@@ -2,7 +2,7 @@
 
 (() => {
   const INSTALLER_FILENAME = 'SpectraSetup.exe';
-  const LFS_MEDIA_URL = 'https://media.githubusercontent.com/media/MineShprot1/SpectraWeb/main/downloads/SpectraSetup.exe';
+  const FALLBACK_LFS_URL = 'https://media.githubusercontent.com/media/mcSpectra/mcSpectra.github.io/main/downloads/SpectraSetup.exe';
   const LOCAL_INSTALLER_URL = 'downloads/SpectraSetup.exe';
 
   const I18N_EN = {
@@ -67,7 +67,7 @@
     cta_desc: 'Standalone SpectraSetup.exe installer (226.4 MB) with bundled .NET 8 Runtime. Instances and accounts stay safely in %LOCALAPPDATA%\\Spectra.',
     cta_btn: 'Download SpectraSetup.exe',
     ft_who_t: 'Who makes it',
-    ft_who_d: 'Spectra is an independent open-source Minecraft launcher for Windows developed in MineShprot1/Spectra.',
+    ft_who_d: 'Spectra is an independent open-source Minecraft launcher for Windows developed in mcSpectra/Spectra.',
     ft_lic_t: 'Licences & services',
     ft_lic_d: 'Not an official Mojang or Microsoft product. Modrinth, CurseForge, Adoptium and Crafty.gg belong to their respective owners.',
     ft_priv_t: 'Privacy',
@@ -85,9 +85,15 @@
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
   function resolveDownloadUrl() {
-    const host = window.location.hostname;
-    if (host.endsWith('github.io') || host.endsWith('github.com')) {
-      return LFS_MEDIA_URL;
+    const host = window.location.hostname.toLowerCase();
+    if (host.endsWith('.github.io')) {
+      const owner = host.slice(0, -'.github.io'.length);
+      const firstSeg = window.location.pathname.split('/').filter(Boolean)[0];
+      const repo = firstSeg || `${owner}.github.io`;
+      return `https://media.githubusercontent.com/media/${owner}/${repo}/main/downloads/${INSTALLER_FILENAME}`;
+    }
+    if (host.endsWith('github.com')) {
+      return FALLBACK_LFS_URL;
     }
     return LOCAL_INSTALLER_URL;
   }
