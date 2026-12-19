@@ -2,7 +2,7 @@
 
 (() => {
   const INSTALLER_FILENAME = 'SpectraSetup.exe';
-  const FALLBACK_LFS_URL = 'https://media.githubusercontent.com/media/mcSpectra/mcSpectra.github.io/main/downloads/SpectraSetup.exe';
+  const FALLBACK_LFS_URL = 'https://media.githubusercontent.com/media/mcSpectra/SpectraWeb/main/downloads/SpectraSetup.exe';
   const LOCAL_INSTALLER_URL = 'downloads/SpectraSetup.exe';
 
   const I18N_EN = {
@@ -85,17 +85,16 @@
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
   function resolveDownloadUrl() {
+    if (window.location.protocol === 'file:') return LOCAL_INSTALLER_URL;
     const host = window.location.hostname.toLowerCase();
+    if (!host || host === 'localhost' || host === '127.0.0.1') return LOCAL_INSTALLER_URL;
     if (host.endsWith('.github.io')) {
       const owner = host.slice(0, -'.github.io'.length);
       const firstSeg = window.location.pathname.split('/').filter(Boolean)[0];
       const repo = firstSeg || `${owner}.github.io`;
       return `https://media.githubusercontent.com/media/${owner}/${repo}/main/downloads/${INSTALLER_FILENAME}`;
     }
-    if (host.endsWith('github.com')) {
-      return FALLBACK_LFS_URL;
-    }
-    return LOCAL_INSTALLER_URL;
+    return FALLBACK_LFS_URL;
   }
 
   function showToast(message, duration = 3000) {
