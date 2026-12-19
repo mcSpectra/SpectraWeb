@@ -113,24 +113,13 @@ a:hover {
 
 /* Pixel Icons */
 .px-icon {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  display: inline-block;
   width: 17px;
   height: 17px;
   flex: none;
   color: inherit;
-  image-rendering: pixelated;
-}
-
-.px-icon::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: currentColor;
-  mask: var(--icon) center / contain no-repeat;
-  -webkit-mask: var(--icon) center / contain no-repeat;
+  fill: currentColor;
+  shape-rendering: crispEdges;
 }
 
 .brand-logo {
