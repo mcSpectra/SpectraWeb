@@ -108,8 +108,8 @@
       link.setAttribute('download', INSTALLER_FILENAME);
       link.onclick = () => {
         showToast(state.lang === 'en'
-          ? 'Downloading SpectraSetup.exe (226.4 MB)…'
-          : 'Загрузка SpectraSetup.exe (226.4 МБ)…', 3600);
+          ? 'Downloading SpectraSetup.exe (226.9 MB)…'
+          : 'Загрузка SpectraSetup.exe (226.9 МБ)…', 3600);
       };
     });
   }
@@ -131,12 +131,20 @@
 
   function setupScroll() {
     const header = $('#siteHeader');
+    const progressBar = $('#scrollProgress');
     const sections = ['about', 'unique', 'customization', 'features']
       .map(id => document.getElementById(id))
       .filter(Boolean);
 
-    const onScroll = () => {
+    let ticking = false;
+    const updateScroll = () => {
+      ticking = false;
       header.classList.toggle('scrolled', window.scrollY > 20);
+      if (progressBar) {
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const ratio = Math.min(1, Math.max(0, window.scrollY / max));
+        progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+      }
       const y = window.scrollY + 140;
       let current = 'about';
       for (const sec of sections) {
@@ -147,8 +155,13 @@
       });
     };
 
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateScroll);
+      }
+    }, { passive: true });
+    updateScroll();
 
     const reveals = $$('.reveal');
     if ('IntersectionObserver' in window) {
@@ -166,35 +179,81 @@
     }
   }
 
+  function setupCardSpotlight() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    $$('.pillar-card, .feature-block').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${(e.clientX - rect.left).toFixed(1)}px`);
+        card.style.setProperty('--my', `${(e.clientY - rect.top).toFixed(1)}px`);
+      }, { passive: true });
+    });
+  }
+
   function setupTilt3D() {
     const stage = $('#heroTiltStage');
     const card = $('#heroTiltCard');
+    const glare = $('#heroTiltGlare');
     if (!stage || !card) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    const restY = -11;
-    const restX = 6;
+    const rest = { rx: 6, ry: -11, gx: 25, gy: 20 };
+    const cur = { ...rest };
+    const target = { ...rest };
+    let rafId = null;
+
+    const tick = () => {
+      const ease = 0.11;
+      cur.rx += (target.rx - cur.rx) * ease;
+      cur.ry += (target.ry - cur.ry) * ease;
+      cur.gx += (target.gx - cur.gx) * ease;
+      cur.gy += (target.gy - cur.gy) * ease;
+
+      card.style.transform = `rotateY(${cur.ry.toFixed(2)}deg) rotateX(${cur.rx.toFixed(2)}deg)`;
+      if (glare) {
+        glare.style.transform = `translate3d(${cur.gx.toFixed(2)}%, ${cur.gy.toFixed(2)}%, 0)`;
+      }
+
+      const done =
+        Math.abs(target.rx - cur.rx) < 0.02 &&
+        Math.abs(target.ry - cur.ry) < 0.02 &&
+        Math.abs(target.gx - cur.gx) < 0.05 &&
+        Math.abs(target.gy - cur.gy) < 0.05;
+
+      if (done) {
+        cur.rx = target.rx;
+        cur.ry = target.ry;
+        cur.gx = target.gx;
+        cur.gy = target.gy;
+        card.style.transform = `rotateY(${cur.ry}deg) rotateX(${cur.rx}deg)`;
+        if (glare) glare.style.transform = `translate3d(${cur.gx}%, ${cur.gy}%, 0)`;
+        rafId = null;
+      } else {
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    const start = () => {
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    };
 
     stage.addEventListener('mousemove', e => {
       const rect = stage.getBoundingClientRect();
-      const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-      const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-      const rotY = nx * 13;
-      const rotX = -ny * 10;
-      const gx = ((e.clientX - rect.left) / rect.width * 100).toFixed(1);
-      const gy = ((e.clientY - rect.top) / rect.height * 100).toFixed(1);
-
-      card.classList.add('is-tilting');
-      card.style.transform = `rotateY(${rotY.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg)`;
-      card.style.setProperty('--gx', `${gx}%`);
-      card.style.setProperty('--gy', `${gy}%`);
-    });
+      const px = (e.clientX - rect.left) / rect.width;
+      const py = (e.clientY - rect.top) / rect.height;
+      target.ry = (px - 0.5) * 24;
+      target.rx = -(py - 0.5) * 18;
+      target.gx = px * 100;
+      target.gy = py * 100;
+      start();
+    }, { passive: true });
 
     stage.addEventListener('mouseleave', () => {
-      card.classList.remove('is-tilting');
-      card.style.transform = `rotateY(${restY}deg) rotateX(${restX}deg)`;
-      card.style.setProperty('--gx', '25%');
-      card.style.setProperty('--gy', '20%');
+      target.rx = rest.rx;
+      target.ry = rest.ry;
+      target.gx = rest.gx;
+      target.gy = rest.gy;
+      start();
     });
   }
 
@@ -203,6 +262,7 @@
     wireDownloadLinks();
     setupScroll();
     setupTilt3D();
+    setupCardSpotlight();
 
     const mobileBtn = $('#mobileMenuBtn');
     const siteNav = $('#siteNav');
