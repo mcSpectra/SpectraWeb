@@ -131,7 +131,6 @@
 
   function setupScroll() {
     const header = $('#siteHeader');
-    const progressBar = $('#scrollProgress');
     const sections = ['about', 'unique', 'customization', 'features']
       .map(id => document.getElementById(id))
       .filter(Boolean);
@@ -140,11 +139,6 @@
     const updateScroll = () => {
       ticking = false;
       header.classList.toggle('scrolled', window.scrollY > 20);
-      if (progressBar) {
-        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        const ratio = Math.min(1, Math.max(0, window.scrollY / max));
-        progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
-      }
       const y = window.scrollY + 140;
       let current = 'about';
       for (const sec of sections) {
@@ -197,7 +191,7 @@
     if (!stage || !card) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    const rest = { rx: 6, ry: -11, gx: 25, gy: 20 };
+    const rest = { rx: 6, ry: -11, gx: 28, gy: 22 };
     const cur = { ...rest };
     const target = { ...rest };
     let rafId = null;
