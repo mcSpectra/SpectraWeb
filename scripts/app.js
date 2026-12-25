@@ -87,8 +87,10 @@
   function resolveDownloadUrl() {
     if (window.location.protocol === 'file:') return LOCAL_INSTALLER_URL;
     const host = window.location.hostname.toLowerCase();
-    if (!host || host === 'localhost' || host === '127.0.0.1') return LOCAL_INSTALLER_URL;
-    return FALLBACK_LFS_URL;
+    if (host.endsWith('.github.io') || host.endsWith('.pages.dev') || host.endsWith('.vercel.app') || host.endsWith('.netlify.app')) {
+      return FALLBACK_LFS_URL;
+    }
+    return LOCAL_INSTALLER_URL;
   }
 
   function showToast(message, duration = 3000) {
