@@ -1,0 +1,2 @@
+# Redirect direct installer requests to the real Git LFS binary
+/downloads/SpectraSetup.exe https://media.githubusercontent.com/media/mcSpectra/SpectraWeb/main/downloads/SpectraSetup.exe 302

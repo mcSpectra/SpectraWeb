@@ -1,13 +1,20 @@
 # SpectraWeb
 
-Официальный веб-сайт лаунчера **Spectra** для Minecraft Java & Bedrock Edition, выполненный в точном визуальном стиле самого лаунчера.
+Официальный сайт лаунчера **Spectra** для Minecraft Java & Bedrock Edition (Windows x64), подготовленный для деплоя на **Cloudflare Pages**.
 
-## Что внутри
-- Аутентичный интерфейс лаунчера Spectra (`#titlebar`, `#navigation`, плавающий `#quickDock`, статусный `<footer>` с прогресс-баром).
-- Фирменные шрифты (`SpectraPixel`, `SpectraReading`), логотип, пиксельные SVG-иконки и фоны из репозитория `Spectra`.
-- 7 живых тем оформления (Спектра Тёмная/Светлая, Liquid Glass, Minecraft, Steam, Frutiger Aero, Modern) с мгновенным переключением.
-- 5 разделов: **Главная** (с интерактивным превью лаунчера), **Возможности**, **Темы**, **Изменения** и **Скачать**.
-- Установщик `downloads/SpectraSetup.exe` (`v0.28.2`, Windows x64, 226.4 МБ) в Git LFS + SHA-256 контрольная сумма.
+## Структура
+- `index.html`, `styles/spectra.css`, `scripts/app.js` — статический сайт без сборщиков.
+- `assets/` — фирменные шрифты (`SpectraPixel`, `SpectraReading`), логотип, пиксельные иконки и превью интерфейса.
+- `downloads/SpectraSetup.exe` — автономный установщик (`v0.28.2`, Windows x64, 226.4 МБ) в Git LFS.
+- `_redirects` — перенаправление прямых запросов `/downloads/SpectraSetup.exe` на бинарник Git LFS (обходит лимит 25 МиБ на статический файл в Cloudflare Pages).
+- `_headers` — заголовки безопасности и кэширования для Cloudflare Pages.
 
-## Публикация на GitHub Pages
-В настройках репозитория **Settings → Pages** выберите источник **GitHub Actions** (workflow `.github/workflows/pages.yml` уже настроен). Сайт будет доступен по адресу `https://mineshprot1.github.io/SpectraWeb/`.
+## Деплой на Cloudflare Pages
+1. Откройте **Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git**.
+2. Выберите репозиторий **`mcSpectra/SpectraWeb`**.
+3. Настройки сборки:
+   - **Production branch:** `main`
+   - **Framework preset:** `None`
+   - **Build command:** *(оставить пустым)*
+   - **Build output directory:** `/` *(или оставить пустым)*
+4. Нажмите **Save and Deploy**. Сайт сразу получит бесплатный домен `*.pages.dev` с HTTPS и будет обновляться при каждом `git push`.

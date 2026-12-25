@@ -88,12 +88,6 @@
     if (window.location.protocol === 'file:') return LOCAL_INSTALLER_URL;
     const host = window.location.hostname.toLowerCase();
     if (!host || host === 'localhost' || host === '127.0.0.1') return LOCAL_INSTALLER_URL;
-    if (host.endsWith('.github.io')) {
-      const owner = host.slice(0, -'.github.io'.length);
-      const firstSeg = window.location.pathname.split('/').filter(Boolean)[0];
-      const repo = firstSeg || `${owner}.github.io`;
-      return `https://media.githubusercontent.com/media/${owner}/${repo}/main/downloads/${INSTALLER_FILENAME}`;
-    }
     return FALLBACK_LFS_URL;
   }
 
